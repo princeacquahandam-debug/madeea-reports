@@ -273,6 +273,7 @@
           <tr><td>6 · Live connection status and recent sign-ins</td><td>Studio, Settings: Connected, how long it took, who signed in and how</td><td><span class="pill p-live">Tested</span></td></tr>
           <tr><td>7 · Partners become Academy admins</td><td>New Partner tick box in Executive OS, Admin, Team</td><td><span class="pill p-live">Live</span></td></tr>
           <tr><td>8 · Real sign-in rules</td><td>Password for everyone or admins only; sessions from 8 hours to 30 days</td><td><span class="pill p-live">Live</span></td></tr>
+          <tr><td>+ Audit trail (roadmap, Security and access)</td><td>Sign-ins and every role change logged with who made it, in Studio, Settings, Role changes</td><td><span class="pill p-live">Live</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -282,13 +283,14 @@
         <li>Studio Settings showed <b>Connected</b>, and the first sign-in appeared as "Made/EA" with the department copied from Executive OS.</li>
         <li>An invitation email arrived in the inbox from no-reply@mail.madeea.io; its link set up the account and signed in, and opening it again said "already been used". The test account was removed afterwards.</li>
         <li>Signing out of one app signed out of both.</li>
-        <li>Before going live: 36 of 36 database checks passed, and both apps built without errors.</li>
+        <li>Before going live: 51 of 51 database checks passed (36 for the 8 items, 15 for the role log), and both apps built without errors.</li>
+        <li>With the audit trail, Abder's Phase 1 list is fully built. One check is left: a brand-new person added in Executive OS opening the Academy with no invitation and no new password.</li>
       </ul>
     </div>
     <div class="block">
       <h3>Set up on the live project</h3>
       <ul>
-        <li>Database update 0112 run; three server functions deployed (invitations, password reset, connection check).</li>
+        <li>Database updates 0112 and 0113 run; three server functions deployed (invitations, password reset, connection check).</li>
         <li>Reset links set to expire after 2 hours; invitation emails sent through the existing Resend account (mail.madeea.io).</li>
       </ul>
     </div>
@@ -329,6 +331,7 @@
           <tr><td>Academy</td><td>Abder's design, sign-in and public pages, module order, certificates, Profile, Settings, Create with AI (pushed <span class="mono">7386ecc</span>)</td></tr>
           <tr><td>Supabase</td><td>Database update 0111: MA- certificate IDs, public verify, certificate needs every quiz passed. Reset page added to the allowed sign-in links. The two earlier certificates re-coded</td></tr>
           <tr><td>Phase 1</td><td>Invitations, password reset rules, one sign-out, job title and department sync, Partners, connection check and sign-in rules (pushed <span class="mono">e37e8d3</span>); database update 0112; three functions deployed</td></tr>
+          <tr><td>Audit trail</td><td>Role changes logged from Executive OS and the Academy, shown in Studio Settings; Settings fits phone screens (pushed <span class="mono">8bd617c</span>); database update 0113</td></tr>
           <tr><td>Executive OS</td><td>Job title box and Partner tick box in Admin, Team; signing out also signs out of the Academy</td></tr>
           <tr><td>Reports site</td><td>30 November walkthrough (updated with Phase 1), and this report</td></tr>
         </tbody>
