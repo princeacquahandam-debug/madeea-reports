@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MadeEA Hub Work Report, 30 November</title>
-<meta name="description" content="MadeEA Hub work report, 30 November 2026: the Academy rebuilt to Abder's designs and requirements, new sign-in and public pages, modules that unlock in order, certificates anyone can verify, and the two earlier certificates re-coded.">
+<meta name="description" content="MadeEA Hub work report, 30 November 2026: the Academy rebuilt to Abder's designs and requirements, new sign-in and public pages, modules that unlock in order, certificates anyone can verify, the two earlier certificates re-coded, and all 8 remaining Phase 1 items live.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
@@ -131,8 +131,8 @@
 
   <header>
     <span class="eyebrow">MadeEA Hub · Work report</span>
-    <h1>The Academy rebuilt to Abder's designs, with certificates anyone can verify</h1>
-    <p class="lede">The client's three PDFs from Abder (the roadmap, the sign-in and public pages requirements, and the sign-in screen designs) were checked for his code. They hold no code, links or attachments, so the Academy was built from his designs and requirements instead. It now has his look, the sign-in and public pages he specified, modules that unlock in order, and certificates with a code anyone can check. Everything is live on academy.madeea.io.</p>
+    <h1>The Academy rebuilt to Abder's designs, and Phase 1 complete</h1>
+    <p class="lede">The client's three PDFs from Abder (the roadmap, the sign-in and public pages requirements, and the sign-in screen designs) were checked for his code. They hold no code, links or attachments, so the Academy was built from his designs and requirements instead. It now has his look, the sign-in and public pages he specified, modules that unlock in order, and certificates with a code anyone can check. In the evening, the 8 items left in Phase 1 were built, deployed and tested: emailed invitations, safer password resets, one sign-out for both apps, job title and department sync, Partners as admins, a live connection check and real sign-in rules. Everything is live on academy.madeea.io and hub.madeea.io.</p>
     <div class="meta">
       <span>Work done <strong>30 November 2026</strong></span>
       <span>Previous report <strong><a href="madeea-hub-report-2026-11-27.html">27 November</a></strong></span>
@@ -145,7 +145,7 @@
     <div class="stats">
       <div class="stat"><b>3 PDFs</b><span>from Abder checked: no code inside, so his designs and requirements were followed</span></div>
       <div class="stat"><b>4 new pages</b><span>anyone can open: verify a certificate, forgot password, reset password, accept an invite</span></div>
-      <div class="stat"><b>2 certificates</b><span>issued earlier given new verification IDs that open on the public Verify page</span></div>
+      <div class="stat"><b>8 of 8</b><span>remaining Phase 1 items live and tested, ready for the presentation to Abder</span></div>
     </div>
     <div class="table-wrap">
       <table>
@@ -158,7 +158,8 @@
           <tr><td class="num">5</td><td><a href="#item-5">Certificates anyone can verify</a></td><td><span class="pill p-live">Live</span></td></tr>
           <tr><td class="num">6</td><td><a href="#item-6">Studio: sign-in settings, Profile and Create with AI</a></td><td><span class="pill p-live">Live</span></td></tr>
           <tr><td class="num">7</td><td><a href="#item-7">Walkthrough published</a></td><td><span class="pill p-live">Done</span></td></tr>
-          <tr><td class="num">8</td><td><a href="#item-8">What comes next</a></td><td><span class="pill p-wait">Next</span></td></tr>
+          <tr><td class="num">8</td><td><a href="#item-8">Phase 1 complete: the 8 remaining items</a></td><td><span class="pill p-live">Live</span></td></tr>
+          <tr><td class="num">9</td><td><a href="#item-9">What comes next</a></td><td><span class="pill p-wait">Next</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -249,21 +250,67 @@
       <h2 id="h-7">Walkthrough published</h2>
     </div>
     <div class="block">
-      <p>A 20-slide walkthrough of every change today, what each one does and how to use it, is on the reports site: <a href="madeea-academy-update-nov-30.html">Academy update, 30 November</a>. It states clearly that Abder's code was not in the PDFs and that the work follows his design and requirements documents. It was shared with the client.</p>
+      <p>A 20-slide walkthrough of every change today, what each one does and how to use it, is on the reports site: <a href="madeea-academy-update-nov-30.html">Academy update, 30 November</a>. It states clearly that Abder's code was not in the PDFs and that the work follows his design and requirements documents. It was shared with the client, and updated in the evening with a section on the Phase 1 work below.</p>
     </div>
   </section>
 
   <section class="item" id="item-8" aria-labelledby="h-8">
-    <div class="item-head"><span class="num">8</span><span class="pill p-wait">Next</span>
-      <h2 id="h-8">What comes next</h2>
+    <div class="item-head"><span class="num">8</span><span class="pill p-live">Live</span>
+      <h2 id="h-8">Phase 1 complete: the 8 remaining items</h2>
+    </div>
+    <div class="block">
+      <p>The client asked for the rest of Phase 1 (PRD 1 and the roadmap's single sign-on with Executive OS) before the presentation to Abder, possibly on Tuesday 1 December. All 8 items were built the same evening, then deployed and tested on the live sites.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>How it works now</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>1 · Reset emails only to accounts with a password</td><td>Forgot password checks first; the answer on screen is the same either way</td><td><span class="pill p-live">Live</span></td></tr>
+          <tr><td>2 · Reset link lasts 2 hours; a new request cancels the old</td><td>Single use, 2-hour expiry, one live link per person</td><td><span class="pill p-live">Live</span></td></tr>
+          <tr><td>3 · Invitations by email, one use, 14 days, copyable</td><td>Studio, Learners, Invite; Pending invitations with Copy link and Cancel</td><td><span class="pill p-live">Tested</span></td></tr>
+          <tr><td>4 · One sign-out for both apps</td><td>Signing out of either app signs out of both in that browser</td><td><span class="pill p-live">Tested</span></td></tr>
+          <tr><td>5 · Job title and department synced at each sign-in</td><td>Job title set in Executive OS, Admin, Team; department is the job function</td><td><span class="pill p-live">Tested</span></td></tr>
+          <tr><td>6 · Live connection status and recent sign-ins</td><td>Studio, Settings: Connected, how long it took, who signed in and how</td><td><span class="pill p-live">Tested</span></td></tr>
+          <tr><td>7 · Partners become Academy admins</td><td>New Partner tick box in Executive OS, Admin, Team</td><td><span class="pill p-live">Live</span></td></tr>
+          <tr><td>8 · Real sign-in rules</td><td>Password for everyone or admins only; sessions from 8 hours to 30 days</td><td><span class="pill p-live">Live</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="block">
+      <h3>Tested on the live sites</h3>
+      <ul>
+        <li>Studio Settings showed <b>Connected</b>, and the first sign-in appeared as "Made/EA" with the department copied from Executive OS.</li>
+        <li>An invitation email arrived in the inbox from no-reply@mail.madeea.io; its link set up the account and signed in, and opening it again said "already been used". The test account was removed afterwards.</li>
+        <li>Signing out of one app signed out of both.</li>
+        <li>Before going live: 36 of 36 database checks passed, and both apps built without errors.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h3>Set up on the live project</h3>
+      <ul>
+        <li>Database update 0112 run; three server functions deployed (invitations, password reset, connection check).</li>
+        <li>Reset links set to expire after 2 hours; invitation emails sent through the existing Resend account (mail.madeea.io).</li>
+      </ul>
+    </div>
+    <div class="notice">
+      <strong>Needed from the client:</strong>
+      <span>who the Partners are (Executive OS had no Partner role, so it is a new tick box) and each person's job title, both entered in Executive OS, Admin, Team. Supabase also shows an outstanding invoice; both apps run on it, so it should be settled before the presentation.</span>
+    </div>
+  </section>
+
+  <section class="item" id="item-9" aria-labelledby="h-9">
+    <div class="item-head"><span class="num">9</span><span class="pill p-wait">Next</span>
+      <h2 id="h-9">What comes next</h2>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Item</th><th>Who / when</th></tr></thead>
         <tbody>
           <tr><td><b>Final exam for Made Ready</b>, and practical task submissions</td><td>Prince and Abder to decide</td></tr>
-          <tr><td><b>Connect AI to Create with AI</b> so courses can be drafted automatically</td><td>Later</td></tr>
-          <tr><td><b>The rest of Abder's roadmap</b> (phases 2 to 4), and signing out of the Hub and Academy together</td><td>Later</td></tr>
+          <tr><td><b>Partners and job titles</b> entered in Executive OS, Admin, Team</td><td>The client</td></tr>
+          <tr><td><b>Present the Academy to Abder</b></td><td>Tuesday 1 December, or later this week</td></tr>
+          <tr><td><b>Connect AI to Create with AI</b> so courses can be drafted automatically</td><td>Needs AI prompts and an API key</td></tr>
+          <tr><td><b>Phase 2 of Abder's roadmap:</b> training inside Executive OS</td><td>Later</td></tr>
           <tr><td><b>Check the first end-of-day report emails</b> to the team leads</td><td>Next week</td></tr>
           <tr><td><b>Record Google's demo video</b>, then submit the Gmail review</td><td>Next week</td></tr>
           <tr><td><b>Approve madeea.io</b> in the madeeas.com Google Admin console</td><td>madeeas.com admin, next week</td></tr>
@@ -281,7 +328,9 @@
         <tbody>
           <tr><td>Academy</td><td>Abder's design, sign-in and public pages, module order, certificates, Profile, Settings, Create with AI (pushed <span class="mono">7386ecc</span>)</td></tr>
           <tr><td>Supabase</td><td>Database update 0111: MA- certificate IDs, public verify, certificate needs every quiz passed. Reset page added to the allowed sign-in links. The two earlier certificates re-coded</td></tr>
-          <tr><td>Reports site</td><td>30 November walkthrough, and this report</td></tr>
+          <tr><td>Phase 1</td><td>Invitations, password reset rules, one sign-out, job title and department sync, Partners, connection check and sign-in rules (pushed <span class="mono">e37e8d3</span>); database update 0112; three functions deployed</td></tr>
+          <tr><td>Executive OS</td><td>Job title box and Partner tick box in Admin, Team; signing out also signs out of the Academy</td></tr>
+          <tr><td>Reports site</td><td>30 November walkthrough (updated with Phase 1), and this report</td></tr>
         </tbody>
       </table>
     </div>
