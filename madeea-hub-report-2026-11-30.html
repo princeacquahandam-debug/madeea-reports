@@ -256,7 +256,7 @@
 
   <section class="item" id="item-8" aria-labelledby="h-8">
     <div class="item-head"><span class="num">8</span><span class="pill p-live">Live</span>
-      <h2 id="h-8">Phase 1 complete: the 8 remaining items</h2>
+      <h2 id="h-8">Phase 1 complete: the 8 remaining items, 100% of Abder's list</h2>
     </div>
     <div class="block">
       <p>The client asked for the rest of Phase 1 (PRD 1 and the roadmap's single sign-on with Executive OS) before the presentation to Abder, possibly on Tuesday 1 December. All 8 items were built the same evening, then deployed and tested on the live sites.</p>
@@ -283,20 +283,24 @@
         <li>Studio Settings showed <b>Connected</b>, and the first sign-in appeared as "Made/EA" with the department copied from Executive OS.</li>
         <li>An invitation email arrived in the inbox from no-reply@mail.madeea.io; its link set up the account and signed in, and opening it again said "already been used". The test account was removed afterwards.</li>
         <li>Signing out of one app signed out of both.</li>
-        <li>Before going live: 51 of 51 database checks passed (36 for the 8 items, 15 for the role log), and both apps built without errors.</li>
-        <li>With the audit trail, Abder's Phase 1 list is fully built. One check is left: a brand-new person added in Executive OS opening the Academy with no invitation and no new password.</li>
+        <li>Before going live: 63 of 63 database checks passed (36 for the 8 items, 15 for the role log, 12 for naming who added someone), and both apps built without errors.</li>
+        <li>Abder's "done when" check passed: a brand-new team member added in Executive OS opened the Academy with no invitation and no new password, and the role log recorded it.</li>
       </ul>
     </div>
     <div class="block">
       <h3>Set up on the live project</h3>
       <ul>
-        <li>Database updates 0112 and 0113 run; three server functions deployed (invitations, password reset, connection check).</li>
+        <li>Database updates 0112, 0113 and 0114 run; three server functions deployed (invitations, password reset, connection check).</li>
         <li>Reset links set to expire after 2 hours; invitation emails sent through the existing Resend account (mail.madeea.io).</li>
       </ul>
     </div>
+    <div class="block">
+      <h3>Coverage of Abder's Phase 1 list</h3>
+      <p>Checked against his roadmap's Phase 1 card, the three Phase 1 screen designs and the Security and access slide: <b>21 of 21 items done, Phase 1 is 100% complete</b>. Two added in the evening closed the last gaps: the audit trail (sign-ins and every role change logged, naming who made it) and the live new-hire check. The login is shared with his option B (one identity service for both apps), which his roadmap says gives the same result as OpenID Connect.</p>
+    </div>
     <div class="notice">
       <strong>Needed from the client:</strong>
-      <span>who the Partners are (Executive OS had no Partner role, so it is a new tick box) and each person's job title, both entered in Executive OS, Admin, Team. Supabase also shows an outstanding invoice; both apps run on it, so it should be settled before the presentation.</span>
+      <span>who the Partners are (Executive OS had no Partner role, so it is a new tick box) and each person's job title, both entered in Executive OS, Admin, Team; and whether sessions should last a workday (8 hours) as on Abder's security slide, instead of 30 days. Supabase also shows an outstanding invoice; both apps run on it, so it should be settled before the presentation.</span>
     </div>
   </section>
 
@@ -310,6 +314,7 @@
         <tbody>
           <tr><td><b>Final exam for Made Ready</b>, and practical task submissions</td><td>Prince and Abder to decide</td></tr>
           <tr><td><b>Partners and job titles</b> entered in Executive OS, Admin, Team</td><td>The client</td></tr>
+          <tr><td><b>Sessions lasting a workday</b> (8 hours), one setting in Studio</td><td>The client to confirm</td></tr>
           <tr><td><b>Present the Academy to Abder</b></td><td>Tuesday 1 December, or later this week</td></tr>
           <tr><td><b>Connect AI to Create with AI</b> so courses can be drafted automatically</td><td>Needs AI prompts and an API key</td></tr>
           <tr><td><b>Phase 2 of Abder's roadmap:</b> training inside Executive OS</td><td>Later</td></tr>
@@ -332,6 +337,7 @@
           <tr><td>Supabase</td><td>Database update 0111: MA- certificate IDs, public verify, certificate needs every quiz passed. Reset page added to the allowed sign-in links. The two earlier certificates re-coded</td></tr>
           <tr><td>Phase 1</td><td>Invitations, password reset rules, one sign-out, job title and department sync, Partners, connection check and sign-in rules (pushed <span class="mono">e37e8d3</span>); database update 0112; three functions deployed</td></tr>
           <tr><td>Audit trail</td><td>Role changes logged from Executive OS and the Academy, shown in Studio Settings; Settings fits phone screens (pushed <span class="mono">8bd617c</span>); database update 0113</td></tr>
+          <tr><td>Role log</td><td>Shows who added someone instead of "System" (pushed <span class="mono">e9ff7ad</span>); database update 0114</td></tr>
           <tr><td>Executive OS</td><td>Job title box and Partner tick box in Admin, Team; signing out also signs out of the Academy</td></tr>
           <tr><td>Reports site</td><td>30 November walkthrough (updated with Phase 1), and this report</td></tr>
         </tbody>

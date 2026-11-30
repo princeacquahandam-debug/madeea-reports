@@ -465,7 +465,26 @@
       <tr><td>+ Audit trail (roadmap, Security and access)</td><td>Sign-ins and every role change logged, with who made it; Studio → Settings <span class="ok">Live</span></td></tr>
     </tbody>
   </table>
-  <div class="tip"><b>Abder's Phase 1 list is now fully built.</b> One check is left: add a brand-new person in Executive OS and confirm they open the Academy with no invitation and no new password.</div>
+  <div class="tip"><b>Phase 1 is 100% complete.</b> The final check passed live: a brand-new person added in Executive OS opened the Academy with no invitation and no new password.</div>
+  <div class="foot"><span>Phase 1 complete</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Phase 1 against Abder's roadmap">
+  <p class="eyebrow">Phase 1 · coverage</p>
+  <h2>Abder's Phase 1 list: 21 of 21</h2>
+  <table class="wrap tight">
+    <thead><tr><th>Part of Abder's roadmap</th><th>Items</th><th>Done</th></tr></thead>
+    <tbody>
+      <tr><td>Phase 1 card: Made/EA sign-in, accounts on first sign-in, sync, one sign-out, leavers blocked, Settings page</td><td>6</td><td><span class="ok">6 of 6</span></td></tr>
+      <tr><td>Phase 1 screen designs: sign-in screen, Back to Executive OS, account menu, Studio Settings</td><td>8</td><td><span class="ok">8 of 8</span></td></tr>
+      <tr><td>Security and access: no Academy passwords, signed tokens, leavers locked out, admin backup login, minimum data, audit trail</td><td>6</td><td><span class="ok">6 of 6</span></td></tr>
+      <tr><td>"Done when a new hire added in Executive OS opens the Academy with no invite and no new password"</td><td>1</td><td><span class="ok">Passed live</span></td></tr>
+    </tbody>
+  </table>
+  <div class="cols" style="margin-top:16px">
+    <div class="panel"><h3>How the login is shared</h3><p style="margin:0">Abder's roadmap offers three ways. Executive OS already uses Supabase, so we used his <b>option B</b> (both apps on one identity service), which his roadmap calls "best, if it applies" and says "gives the same result as A". No OpenID Connect setup is needed.</p></div>
+    <div class="panel"><h3>One setting to confirm</h3><p style="margin:0">His security slide limits sessions to a workday. The setting is ready in Studio → Settings; it is on <b>30 days</b> (PRD 1's default) until the client confirms <b>8 hours</b>.</p></div>
+  </div>
   <div class="foot"><span>Phase 1 complete</span><span></span></div>
 </section>
 
@@ -540,7 +559,7 @@
           <li>Name, role, job title and department are <b>copied into the Academy at each sign-in</b>, so a change shows from the next sign-in.</li>
           <li>Recent sign-ins in Studio → Settings shows the title and department.</li>
           <li>An Academy-only role set in Learners still wins over the mapping.</li>
-          <li>Every role or Partner change is logged in Studio → Settings → <b>Role changes</b>, with who made it and the Academy role before and after.</li>
+          <li>Every role or Partner change is logged in Studio → Settings → <b>Role changes</b>, with who made it (including who added someone) and the Academy role before and after.</li>
         </ul>
       </div>
       <div class="tip"><b>Needed from the client:</b> who the Partners are (Executive OS had no Partner role, so it's a new tick box), and each person's job title.</div>
@@ -587,7 +606,7 @@
     <div class="tile"><span class="n">13 / 13</span><b>Database checks</b><span>MA codes, certificates needing every check, public verify showing five facts only.</span></div>
     <div class="tile"><span class="n">11 / 11</span><b>Learner test</b><span>Modules unlocking in order, in the test team.</span></div>
     <div class="tile"><span class="n">0 errors</span><b>Every screen</b><span>Light and dark, desktop and phone, as admin and as learner.</span></div>
-    <div class="tile"><span class="n">51 / 51</span><b>Phase 1 database checks</b><span>Partners, sign-in sync and rules, invitations, resets, role log.</span></div>
+    <div class="tile"><span class="n">63 / 63</span><b>Phase 1 database checks</b><span>Partners, sign-in sync and rules, invitations, resets, role log.</span></div>
     <div class="tile"><span class="n">3 / 3</span><b>Phase 1 functions</b><span>Invitations, reset and connection check, live.</span></div>
     <div class="tile"><span class="n">0 errors</span><b>Both apps build</b><span>Executive OS and the Academy.</span></div>
   </div>
@@ -596,7 +615,7 @@
       <li>The new Academy served on academy.madeea.io; admins land in Studio.</li>
       <li>Forgot password: the email arrived and opened the Academy's set-password page.</li>
       <li>Verify: both re-coded certificates show as valid; full certificate details stay private.</li>
-      <li>Evening: Settings showed Connected with recent sign-ins; an invitation email arrived and its link worked once; one sign-out signed out of both apps.</li>
+      <li>Evening: Connected; an invitation worked once; one sign-out covered both apps; a new hire got in with no invitation.</li>
     </ul>
   </div>
   <div class="foot"><span>Behind the scenes</span><span></span></div>
@@ -608,7 +627,9 @@
   <table class="wrap">
     <thead><tr><th>Item</th><th>Waiting on</th></tr></thead>
     <tbody>
+      <tr><td>Present Phase 1 to Abder</td><td>Tuesday 1 December, or later this week</td></tr>
       <tr><td>Who the Partners are, and job titles for the team</td><td>The client (Executive OS → Admin → Team)</td></tr>
+      <tr><td>Sessions lasting a workday (8 hours), as on Abder's security slide</td><td>The client to confirm; one setting in Studio</td></tr>
       <tr><td>AI course generation (topic or uploaded documents) and the AI exam bank</td><td>AI prompts and an API key</td></tr>
       <tr><td>Training in Executive OS: My training card, lessons in the plan for today, stalled learners in Needs follow-up</td><td>Abder's roadmap, Phase 2 (Jan–Feb)</td></tr>
       <tr><td>Automatic enrollment rules, team views, Arabic, phone app, imports</td><td>Abder's roadmap, Phases 3–4 (Feb–Apr)</td></tr>
