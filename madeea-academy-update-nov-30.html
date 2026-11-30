@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy Update, 30 Nov</title>
+<meta name="description" content="A walkthrough of every change to academy.madeea.io on 30 November 2026, built from Abder's design and requirements documents: what each part does and how to use it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f6f7; --surface: #ffffff; --surface-2: #f1f1f3; --text: #1c1c1e; --muted: #5f5f66; --faint: #74747a;
+    --line: #e5e5e9; --accent: #d2562b; --accent-ink: #b8471f; --accent-soft: #fbece5; --good: #16804b; --good-soft: #e6f4ec;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+      --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+    --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-ink); }
+
+  /* ── deck chrome ── */
+  .bar { position: fixed; inset: 0 0 auto 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
+  .brand { font-weight: 800; letter-spacing: .02em; }
+  .brand b { color: var(--accent); }
+  .bar .spacer { flex: 1; }
+  .bar .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+  .btn { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px;
+    height: 34px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .progress { position: fixed; top: 56px; left: 0; height: 3px; background: var(--accent); width: 0; transition: width .25s; z-index: 10; }
+
+  .deck { padding: 80px 20px 40px; }
+  .slide { max-width: 1080px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 44px 52px; min-height: calc(100vh - 140px); display: flex; flex-direction: column; }
+  .js .slide { display: none; }
+  .js .slide.on { display: flex; animation: in .25s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; }
+  h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 64ch; }
+  h2 + .cols, h2 + table, h2 + .grid { margin-top: 18px; }
+  .where { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); background: var(--surface-2);
+    border-radius: 999px; padding: 4px 12px; margin: 0 0 22px; width: fit-content; }
+  .where b { color: var(--text); font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+  .panel { background: var(--surface-2); border-radius: 14px; padding: 20px 22px; }
+  .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin: 0 0 12px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  ul.dots { margin: 0; padding: 0 0 0 18px; }
+  ul.dots li { margin-bottom: 8px; }
+  ul.dots li::marker { color: var(--accent); }
+  .tip { margin-top: 18px; background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .tip b { color: var(--accent-ink); }
+  .ok { background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tile { background: var(--surface-2); border-radius: 14px; padding: 18px; }
+  .tile b { display: block; margin-bottom: 4px; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .tile .n { color: var(--accent-ink); font-weight: 800; font-size: 13px; letter-spacing: .08em; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; width: 50%; }
+  .foot { margin-top: auto; padding-top: 22px; color: var(--faint); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; }
+  .section { justify-content: center; }
+  .section .big { font-size: 15px; font-weight: 800; color: var(--accent-ink); letter-spacing: .14em; }
+  .kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: 13px; background: var(--surface); }
+
+  /* ── overview ── */
+  .overview { position: fixed; inset: 56px 0 0 0; background: var(--bg); overflow: auto; padding: 24px 20px; display: none; z-index: 9; }
+  .overview.open { display: block; }
+  .overview .list { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .overview button { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .overview button:hover { border-color: var(--accent); }
+  .overview button small { display: block; color: var(--faint); font-size: 12px; }
+
+  /* ── phone: no deck, one long page ── */
+  @media (max-width: 860px) {
+    .js .slide { display: flex; animation: none; }
+    .slide { padding: 26px 18px; min-height: 0; margin-bottom: 14px; border-radius: 14px; }
+    .cols, .grid { grid-template-columns: 1fr; }
+    .bar .nav, .bar .count, .progress { display: none; }
+    .lede { font-size: 17px; }
+    td:first-child { white-space: normal; }
+  }
+  @media print {
+    .bar, .progress, .overview { display: none !important; }
+    .deck { padding: 0; }
+    .js .slide, .slide { display: flex !important; break-after: page; min-height: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="brand">MADE<b>/</b>EA · Academy update, 30 Nov</span>
+  <span class="spacer"></span>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button class="btn nav" id="prev" aria-label="Previous slide">‹ Back</button>
+  <button class="btn nav" id="next" aria-label="Next slide">Next ›</button>
+  <button class="btn" id="all">All slides</button>
+  <button class="btn" id="theme" aria-label="Switch light or dark">◐</button>
+</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview" role="dialog" aria-label="All slides"><div class="list" id="list"></div></div>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-title="Title">
+  <p class="eyebrow">MadeEA Academy · 30 November 2026</p>
+  <h1>The Academy, rebuilt to Abder's designs</h1>
+  <p class="lede">Everything that changed on academy.madeea.io today: what each part does, how to use it, and what was added. All of it is live and was tested on the live site.</p>
+  <div class="grid">
+    <div class="tile"><span class="n">NEW LOOK</span><b>Abder's design system</b><span>His colours, fonts and layout, in light and dark, on desktop and phone.</span></div>
+    <div class="tile"><span class="n">NEW SCREENS</span><b>Sign-in and public pages</b><span>Sign in, Forgot password, Set a new password, Verify certificate, Profile, Create with AI.</span></div>
+    <div class="tile"><span class="n">NEW RULES</span><b>Stricter, verifiable training</b><span>Modules unlock in order, certificates need every check passed, and anyone can verify one.</span></div>
+  </div>
+  <div class="foot"><span>Use <span class="kbd">←</span> <span class="kbd">→</span> or the buttons to move. "All slides" jumps anywhere.</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Abder's code: what we worked from">
+  <p class="eyebrow">Important</p>
+  <h2>Abder's code is not in the PDFs</h2>
+  <div class="cols">
+    <div class="panel"><h3>What we found</h3>
+      <ul class="dots">
+        <li>We were told Abder's repository was in three PDFs: the <b>Madeae Academy Roadmap</b>, <b>PRD 1 · Sign-in and Public Access</b>, and the <b>Sign-in Screens</b> deck.</li>
+        <li>All three were scanned in full, including their compressed contents. They hold <b>no code, no repository link and no attached files</b>.</li>
+        <li>They are Abder's <b>design and requirements documents</b>: screenshots of his app, colours and fonts, screen-by-screen requirements, rules and a roadmap.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel"><h3>What we did</h3><p style="margin:0">Built what those documents specify into the live Academy, so his design and rules run today, while keeping the Made Ready course, the shared sign-in with Executive OS and everyone's progress.</p></div>
+      <div class="tip"><b>Still needed from Abder:</b> the code itself (a GitHub link with access, or a zip) and the AI prompts and key, for the AI course builder. A request is ready to send.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Important</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Everything at a glance">
+  <p class="eyebrow">At a glance</p>
+  <h2>What changed today</h2>
+  <table class="wrap">
+    <thead><tr><th>Change</th><th>From Abder's document</th></tr></thead>
+    <tbody>
+      <tr><td>Colours, fonts, light and dark, phone layout</td><td>Sign-in Screens · design tokens</td></tr>
+      <tr><td>New sign-in, Forgot password, Set a new password</td><td>PRD 1 · screens 1 to 3</td></tr>
+      <tr><td>Public Verify certificate page, MA-XXXX-XXXX codes</td><td>PRD 1 · screen 4 and business rules</td></tr>
+      <tr><td>Sidebar layout, account menu, Back to Executive OS</td><td>Roadmap · real screens and Phase 1 design</td></tr>
+      <tr><td>New learner Overview, Profile page</td><td>Roadmap · "Inside the Academy"</td></tr>
+      <tr><td>Modules unlock in order; certificates need every check</td><td>Roadmap · focus-mode player</td></tr>
+      <tr><td>Studio Settings: single sign-on section</td><td>Roadmap · Phase 1 Studio Settings</td></tr>
+      <tr><td>Create with AI page</td><td>Roadmap · real screens</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>At a glance</span><span></span></div>
+</section>
+
+<!-- 01 Look -->
+<section class="slide section" data-title="Section: The new look">
+  <p class="big">01 · THE NEW LOOK</p>
+  <h1>Abder's design system, everywhere</h1>
+  <p class="lede">One palette in two themes, his fonts and his proportions, on every screen.</p>
+</section>
+
+<section class="slide" data-title="Colours, fonts and themes">
+  <p class="eyebrow">The new look</p>
+  <h2>Colours, fonts and themes</h2>
+  <div class="cols">
+    <div class="panel"><h3>What changed</h3>
+      <ul class="dots">
+        <li><b>Colours:</b> Abder's exact palette. Orange accent <b>#D4502A</b> in light and <b>#EE7448</b> in dark, warm off-white and near-black backgrounds, soft orange highlights and green for success.</li>
+        <li><b>Fonts:</b> <b>Figtree</b> for all text and <b>JetBrains Mono</b> for numbers and codes.</li>
+        <li><b>Shapes:</b> 12 px corners on cards and 8 px on buttons and fields.</li>
+        <li><b>Phones:</b> every screen works at 390 px wide; the sidebar becomes a menu.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel"><h3>Light and dark</h3>
+        <ol class="steps">
+          <li>The Academy follows the device: light by day, dark if the phone or computer is set to dark.</li>
+          <li>Anyone can choose for themselves in <b>Profile → Theme</b>: Follow my device, Light or Dark.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>The new look</span><span></span></div>
+</section>
+
+<!-- 02 Getting in -->
+<section class="slide section" data-title="Section: Getting in">
+  <p class="big">02 · GETTING IN</p>
+  <h1>The sign-in and public screens</h1>
+  <p class="lede">From PRD 1: Sign in, Forgot password, Set a new password and Verify certificate, all with the striped orange brand panel.</p>
+</section>
+
+<section class="slide" data-title="Sign in">
+  <p class="eyebrow">academy.madeea.io · Sign in</p>
+  <h2>Sign in: one button for everyone</h2>
+  <div class="cols">
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>Open <b>academy.madeea.io</b>.</li>
+        <li>Click <b>Continue with Made/EA</b>. If you're signed in to Executive OS, you go straight in with nothing to type.</li>
+        <li>Or click <b>Sign in with email and password</b> and use your Executive OS email and password.</li>
+        <li>Admins and trainers land in <b>Studio</b>; everyone else lands on <b>My Learning</b>.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>What's new</h3>
+        <ul class="dots">
+          <li>Abder's split layout: "One login for your whole workday" on the orange panel, the form beside it.</li>
+          <li>Email and password are folded away, as in his Phase 1 design.</li>
+          <li>A wrong email or password shows one message that never says which was wrong, so the page can't be used to find accounts.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Getting in</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Forgot and set a new password">
+  <p class="eyebrow">/forgot · /reset · /invite</p>
+  <h2>Forgot password and set a new one</h2>
+  <div class="cols">
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>On the sign-in screen, open the email form and click <b>Forgot your password?</b></li>
+        <li>Enter your work email and click <b>Send reset link</b>.</li>
+        <li>Open the email from MadeEA and click <b>Reset password</b>.</li>
+        <li>On <b>Set a new password</b>, check your name, type the new password twice (8 characters or more) and click <b>Save and sign in</b>.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>Good to know</h3>
+        <ul class="dots">
+          <li>The confirmation is the same whether or not the email has an account.</li>
+          <li>The link works once and expires. A used or expired link says so plainly.</li>
+          <li>The same page is the <b>Accept invitation</b> screen, where someone new confirms the name shown on certificates.</li>
+          <li>The password is shared with Executive OS, so changing it changes both.</li>
+        </ul>
+      </div>
+      <div class="tip"><b>Tested live:</b> the email arrived in seconds and the link opened the Academy's own page.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Getting in</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Verify a certificate">
+  <p class="eyebrow">academy.madeea.io/verify</p>
+  <h2>Verify a certificate: open to anyone</h2>
+  <div class="cols">
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>Open the link printed on the certificate, or go to <b>academy.madeea.io/verify</b>.</li>
+        <li>Type the verification ID, for example <b>MA-8V2J-N2W5</b>, and click <b>Check</b>.</li>
+        <li>A real certificate shows <b>"Valid MadeEA Academy certificate"</b>.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>What it shows, and nothing more</h3>
+        <ul class="dots">
+          <li>Awarded to, learning path, date awarded, final assessment score and verification ID.</li>
+          <li>An unknown code shows "No certificate found", with no other data.</li>
+          <li>No sign-in is needed, so a client, manager or HR can check it.</li>
+        </ul>
+      </div>
+      <div class="tip"><b>Codes:</b> every certificate now has an ID in Abder's <b>MA-XXXX-XXXX</b> format, without letters that are easy to confuse (0 and O, 1 and I).</div>
+    </div>
+  </div>
+  <div class="foot"><span>Getting in</span><span></span></div>
+</section>
+
+<!-- 03 Inside -->
+<section class="slide section" data-title="Section: Inside the Academy">
+  <p class="big">03 · INSIDE THE ACADEMY</p>
+  <h1>A new layout, overview and learning rules</h1>
+  <p class="lede">The roadmap's "real screens": a sidebar, a fuller overview, and a player where modules open in order.</p>
+</section>
+
+<section class="slide" data-title="The new layout">
+  <p class="eyebrow">Every page</p>
+  <h2>The new layout</h2>
+  <div class="grid">
+    <div class="tile"><span class="n">STUDIO SIDEBAR</span><b>For admins and trainers</b><span>Dashboard; Content (Courses, Learning Paths); People (Learners, Reports, Reviews); Academy (Settings); and a <strong>Create with AI</strong> button.</span></div>
+    <div class="tile"><span class="n">LEARNER SIDEBAR</span><b>For everyone</b><span>Overview; each assigned learning path with its % done; Certificates; Profile.</span></div>
+    <div class="tile"><span class="n">TOP BAR</span><b>Switch and go back</b><span><strong>Studio / My Learning</strong> switch for staff, and <strong>Executive OS</strong> to return to the Hub.</span></div>
+  </div>
+  <div class="cols" style="margin-top:16px">
+    <div class="panel"><h3>The account menu (your initials, top right)</h3>
+      <ul class="dots">
+        <li>Your name, email and "Signed in with MADE/EA".</li>
+        <li><b>Back to Executive OS</b>, <b>Profile &amp; settings</b>, <b>My certificates</b>, <b>Sign out of the Academy</b>.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>On a phone</h3><p style="margin:0">The sidebar opens from the <b>☰</b> menu at the top left.</p></div>
+  </div>
+  <div class="foot"><span>Inside the Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="The learner Overview">
+  <p class="eyebrow">My Learning → Overview</p>
+  <h2>The learner Overview</h2>
+  <div class="cols">
+    <div class="panel"><h3>What's on it</h3>
+      <ul class="dots">
+        <li>A greeting, <b>% overall</b>, and a <b>streak</b> of days in a row with a lesson finished.</li>
+        <li><b>Continue:</b> the path and course to pick up, the next module, progress, and <b>Resume</b>.</li>
+        <li>A stats row: <b>Courses</b>, <b>Lessons</b>, <b>Checks</b> with average score, <b>Assessments</b> and <b>Certificates</b>.</li>
+        <li><b>Learning paths</b> with a status for each: Not started, In progress or Certified.</li>
+        <li><b>Recent scores:</b> the latest knowledge checks, with a bar and %.</li>
+        <li><b>Recent activity:</b> lessons finished and checks taken, with when.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel"><h3>Profile &amp; settings</h3>
+        <ol class="steps">
+          <li>Open <b>Profile</b> in the sidebar or the account menu.</li>
+          <li><b>Edit name</b> changes the name on certificates and in Executive OS.</li>
+          <li>See your email, role and how you sign in.</li>
+          <li>Choose a <b>Theme</b>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Inside the Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Modules unlock in order">
+  <p class="eyebrow">The course player</p>
+  <h2>Modules unlock in order</h2>
+  <div class="cols">
+    <div class="panel"><h3>How it works</h3>
+      <ol class="steps">
+        <li>Module 1 is open. Later modules show a <b>lock</b> in the outline: "Opens when the module before is finished".</li>
+        <li>A module is finished when every lesson is read <b>and</b> its knowledge check is passed.</li>
+        <li>At an unpassed check, Next reads <b>Next module locked</b>, with "Pass this knowledge check (80%) to open the next module".</li>
+        <li>Pass, and the next module opens straight away. Retries are unlimited.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>Why it matters</h3><p style="margin:0">Before today a learner could click through without answering anything. Now every module's check is passed before moving on, as in Abder's player.</p></div>
+      <div class="tip"><b>Tested</b> as a learner: locked at the start, a link can't skip ahead, a failed check stays locked, a pass unlocks.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Inside the Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Certificates">
+  <p class="eyebrow">Certificates</p>
+  <h2>Certificates: earned, shared, verified</h2>
+  <div class="cols">
+    <div class="panel"><h3>What changed</h3>
+      <ul class="dots">
+        <li><b>Earning one</b> now needs every lesson read <b>and every module check passed</b> (before, reading was enough).</li>
+        <li>A <b>celebration</b> appears the moment one is earned.</li>
+        <li>Each certificate prints its <b>Verification ID</b> and <b>verify link</b>.</li>
+        <li>New buttons: <b>Copy verification link</b>, <b>Verify</b> and <b>Download PDF</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel"><h3>The two earlier certificates</h3><p style="margin:0">Reichelle's and Laura's Made Ready certificates (26 Nov) were given new MA-XXXX-XXXX codes, and both verify. Download them again to get the new ID.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Inside the Academy</span><span></span></div>
+</section>
+
+<!-- 04 Studio -->
+<section class="slide section" data-title="Section: Studio">
+  <p class="big">04 · STUDIO</p>
+  <h1>Settings and Create with AI</h1>
+  <p class="lede">Two Studio pages from the roadmap: the single sign-on section and the AI course builder.</p>
+</section>
+
+<section class="slide" data-title="Studio Settings: single sign-on">
+  <p class="eyebrow">Studio → Settings</p>
+  <h2>Single sign-on, roles and rules</h2>
+  <div class="cols">
+    <div class="panel"><h3>What the section shows</h3>
+      <ul class="dots">
+        <li><b>Connected</b> to Made/EA Executive OS, with a <b>Test sign-in</b> button.</li>
+        <li><b>Accounts and roles:</b> every Executive OS team account can open the Academy; names come from Executive OS; removed people lose access; client accounts can't sign in.</li>
+        <li><b>Role mapping:</b> Owner and Admin become Academy admins; Manager and Team member are learners. Trainers are set in Learners.</li>
+        <li><b>Sign-in rules:</b> Made/EA sign-in plus the Executive OS password; reset links that expire; repeated failed sign-ins slowed down.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="panel"><h3>Abder's option B</h3><p style="margin:0">His roadmap compares three ways to share the login. The Hub and the Academy already use the same identity service (Supabase), which is his option B, "best, if it applies". So this section shows how it works today rather than fields to fill in.</p></div>
+      <div class="tip"><b>Not yet:</b> signing out of the Academy doesn't sign out of Executive OS. A single sign-out is on his roadmap.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Studio</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Create with AI">
+  <p class="eyebrow">Studio → Create with AI</p>
+  <h2>Create with AI</h2>
+  <div class="cols">
+    <div class="panel"><h3>How to use it today</h3>
+      <ol class="steps">
+        <li>Click <b>Create with AI</b> in the sidebar or on the Studio dashboard.</li>
+        <li>Fill in the <b>course topic</b>, <b>audience</b>, <b>level</b>, number of <b>modules</b> and <b>lessons per module</b>, and any extra instructions.</li>
+        <li>Click <b>Start blank instead</b>. It creates a draft course with that outline, ready to write in the editor.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>The AI part</h3><p style="margin:0">The page matches Abder's screen, including uploading PDF and Word files. <b>Generate course</b> stays off until his AI flow, prompts and an API key are connected, and the page says so. His own screenshot shows the same "needs an API key" notice.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Studio</span><span></span></div>
+</section>
+
+<!-- 05 Behind -->
+<section class="slide section" data-title="Section: Behind the scenes">
+  <p class="big">05 · BEHIND THE SCENES</p>
+  <h1>How it was checked, and what's next</h1>
+  <p class="lede">The database change, the tests, and what remains for Abder's code and later phases.</p>
+</section>
+
+<section class="slide" data-title="Tested before going live">
+  <p class="eyebrow">Quality</p>
+  <h2>Tested before and after going live</h2>
+  <div class="grid">
+    <div class="tile"><span class="n">13 / 13</span><b>Database checks</b><span>MA codes, the certificate needing every check, a failed attempt not counting, public verify showing five facts only, unknown codes returning nothing.</span></div>
+    <div class="tile"><span class="n">11 / 11</span><b>Learner test</b><span>Modules unlocking in order, in the separate test team, with the test course deleted afterwards.</span></div>
+    <div class="tile"><span class="n">0 errors</span><b>Every screen</b><span>Light and dark, desktop and phone, as admin and as learner.</span></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Checked on the live site</h3>
+    <ul class="dots">
+      <li>The new Academy served on academy.madeea.io; admins land in Studio.</li>
+      <li>Forgot password: the email arrived and opened the Academy's set-password page.</li>
+      <li>Verify: both re-coded certificates show as valid; full certificate details stay private.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Behind the scenes</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Not built yet, and next">
+  <p class="eyebrow">Next</p>
+  <h2>Not built yet, and what's next</h2>
+  <table class="wrap">
+    <thead><tr><th>Item</th><th>Waiting on</th></tr></thead>
+    <tbody>
+      <tr><td>AI course generation (topic or uploaded documents) and the AI exam bank</td><td>Abder's code, prompts and an API key</td></tr>
+      <tr><td>One sign-out for the Academy and Executive OS</td><td>Abder's roadmap, Phase 1</td></tr>
+      <tr><td>Training in Executive OS: My training card, lessons in the plan for today, stalled learners in Needs follow-up</td><td>Abder's roadmap, Phase 2 (Jan–Feb)</td></tr>
+      <tr><td>Automatic enrollment rules, team views, Arabic, phone app, imports</td><td>Abder's roadmap, Phases 3–4 (Feb–Apr)</td></tr>
+      <tr><td>From the client's prototypes: course categories, courses table, reports export</td><td>Ready to build</td></tr>
+      <tr><td>Practical task submissions and trainer review</td><td>Prince and Abder to decide</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>One ask:</b> please share Abder's code, as a GitHub link with access for princeacquahandam-debug or a zip, so it can be reviewed and his remaining features brought in.</div>
+  <div class="foot"><span>Next</span><span></span></div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var n = slides.length, i = 0;
+  var count = document.getElementById("count"), bar = document.getElementById("progress");
+  var ov = document.getElementById("overview"), list = document.getElementById("list");
+
+  slides.forEach(function (s, k) {
+    var f = s.querySelector(".foot > span:last-child");
+    if (f) f.textContent = (k + 1) + " / " + n;
+    var b = document.createElement("button");
+    b.innerHTML = "<small>" + (k + 1) + "</small>" + (s.getAttribute("data-title") || "Slide");
+    b.addEventListener("click", function () { show(k); ov.classList.remove("open"); });
+    list.appendChild(b);
+  });
+
+  function show(k) {
+    i = Math.max(0, Math.min(n - 1, k));
+    slides.forEach(function (s, j) { s.classList.toggle("on", j === i); });
+    count.textContent = (i + 1) + " / " + n;
+    bar.style.width = ((i + 1) / n * 100) + "%";
+    if (history.replaceState) history.replaceState(null, "", "#" + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+  document.getElementById("all").addEventListener("click", function () { ov.classList.toggle("open"); });
+  document.getElementById("theme").addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(n - 1);
+    else if (e.key === "Escape") ov.classList.remove("open");
+    else if (e.key === "g" || e.key === "G") ov.classList.toggle("open");
+  });
+  var start = parseInt((location.hash || "").slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
