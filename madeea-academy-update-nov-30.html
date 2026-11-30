@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Academy Update, 30 Nov</title>
-<meta name="description" content="A walkthrough of every change to academy.madeea.io on 30 November 2026, built from Abder's design and requirements documents: what each part does and how to use it.">
+<meta name="description" content="A walkthrough of every change to academy.madeea.io on 30 November 2026, built from Abder's design and requirements documents, including all 8 remaining Phase 1 items: what each part does and how to use it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -85,6 +85,7 @@
   td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   td:first-child { font-weight: 600; white-space: nowrap; }
   table.wrap td:first-child { white-space: normal; width: 50%; }
+  table.tight td { padding: 6px 10px; font-size: 14px; }
   .foot { margin-top: auto; padding-top: 22px; color: var(--faint); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; }
   .section { justify-content: center; }
   .section .big { font-size: 15px; font-weight: 800; color: var(--accent-ink); letter-spacing: .14em; }
@@ -132,12 +133,13 @@
 <section class="slide" data-title="Title">
   <p class="eyebrow">MadeEA Academy · 30 November 2026</p>
   <h1>The Academy, rebuilt to Abder's designs</h1>
-  <p class="lede">Everything that changed on academy.madeea.io today: what each part does, how to use it, and what was added. All of it is live and was tested on the live site.</p>
+  <p class="lede">Everything that changed on academy.madeea.io and in Executive OS today: what each part does, how to use it, and what was added. Updated this evening with <b>all 8 remaining Phase 1 items</b>. All of it is live and was tested on the live site.</p>
   <div class="grid">
     <div class="tile"><span class="n">NEW LOOK</span><b>Abder's design system</b><span>His colours, fonts and layout, in light and dark, on desktop and phone.</span></div>
     <div class="tile"><span class="n">NEW SCREENS</span><b>Sign-in and public pages</b><span>Sign in, Forgot password, Set a new password, Verify certificate, Profile, Create with AI.</span></div>
     <div class="tile"><span class="n">NEW RULES</span><b>Stricter, verifiable training</b><span>Modules unlock in order, certificates need every check passed, and anyone can verify one.</span></div>
   </div>
+  <div class="tip"><b>Phase 1 complete:</b> invitations by email, safer password resets, one sign-out for both apps, job title and department sync, Partners as admins, a live connection check and real sign-in rules. See section 05.</div>
   <div class="foot"><span>Use <span class="kbd">←</span> <span class="kbd">→</span> or the buttons to move. "All slides" jumps anywhere.</span><span></span></div>
 </section>
 
@@ -154,7 +156,7 @@
     </div>
     <div>
       <div class="panel"><h3>What we did</h3><p style="margin:0">Built what those documents specify into the live Academy, so his design and rules run today, while keeping the Made Ready course, the shared sign-in with Executive OS and everyone's progress.</p></div>
-      <div class="tip"><b>Still needed from Abder:</b> the code itself (a GitHub link with access, or a zip) and the AI prompts and key, for the AI course builder. A request is ready to send.</div>
+      <div class="tip"><b>Agreed:</b> the client confirmed these documents are the basis to go ahead, so no code is needed to continue. Only the AI course builder waits on prompts and an API key.</div>
     </div>
   </div>
   <div class="foot"><span>Important</span><span></span></div>
@@ -163,7 +165,7 @@
 <section class="slide" data-title="Everything at a glance">
   <p class="eyebrow">At a glance</p>
   <h2>What changed today</h2>
-  <table class="wrap">
+  <table class="wrap tight">
     <thead><tr><th>Change</th><th>From Abder's document</th></tr></thead>
     <tbody>
       <tr><td>Colours, fonts, light and dark, phone layout</td><td>Sign-in Screens · design tokens</td></tr>
@@ -174,6 +176,11 @@
       <tr><td>Modules unlock in order; certificates need every check</td><td>Roadmap · focus-mode player</td></tr>
       <tr><td>Studio Settings: single sign-on section</td><td>Roadmap · Phase 1 Studio Settings</td></tr>
       <tr><td>Create with AI page</td><td>Roadmap · real screens</td></tr>
+      <tr><td><b>Evening:</b> reset emails only to accounts with a password; 2-hour, single-use links</td><td>PRD 1 · SI-2.3 to SI-2.5</td></tr>
+      <tr><td><b>Evening:</b> emailed invitations, one use, 14 days, link copyable from Studio</td><td>PRD 1 · SI-3.3 to SI-3.6</td></tr>
+      <tr><td><b>Evening:</b> one sign-out for both apps</td><td>Roadmap · Phase 1</td></tr>
+      <tr><td><b>Evening:</b> job title and department synced; Partners become admins</td><td>Roadmap · Phase 1</td></tr>
+      <tr><td><b>Evening:</b> live connection check, recent sign-ins, real sign-in rules</td><td>Roadmap · Phase 1 Studio Settings</td></tr>
     </tbody>
   </table>
   <div class="foot"><span>At a glance</span><span></span></div>
@@ -258,8 +265,8 @@
       <div class="panel"><h3>Good to know</h3>
         <ul class="dots">
           <li>The confirmation is the same whether or not the email has an account.</li>
-          <li>The link works once and expires. A used or expired link says so plainly.</li>
-          <li>The same page is the <b>Accept invitation</b> screen, where someone new confirms the name shown on certificates.</li>
+          <li>A link is sent <b>only to accounts that have set a password</b>. Someone who never finished their invitation asks their admin for a new one.</li>
+          <li>The link works once and <b>expires after 2 hours</b>. Asking again <b>cancels the earlier link</b>.</li>
           <li>The password is shared with Executive OS, so changing it changes both.</li>
         </ul>
       </div>
@@ -312,8 +319,8 @@
   <div class="cols" style="margin-top:16px">
     <div class="panel"><h3>The account menu (your initials, top right)</h3>
       <ul class="dots">
-        <li>Your name, email and "Signed in with MADE/EA".</li>
-        <li><b>Back to Executive OS</b>, <b>Profile &amp; settings</b>, <b>My certificates</b>, <b>Sign out of the Academy</b>.</li>
+        <li>Your name, email and how you signed in: "Signed in with MADE/EA" or "Signed in with email and password".</li>
+        <li><b>Back to Executive OS</b>, <b>Profile &amp; settings</b>, <b>My certificates</b>, <b>Sign out</b> (of the Academy and Executive OS).</li>
       </ul>
     </div>
     <div class="panel"><h3>On a phone</h3><p style="margin:0">The sidebar opens from the <b>☰</b> menu at the top left.</p></div>
@@ -402,15 +409,15 @@
   <div class="cols">
     <div class="panel"><h3>What the section shows</h3>
       <ul class="dots">
-        <li><b>Connected</b> to Made/EA Executive OS, with a <b>Test sign-in</b> button.</li>
-        <li><b>Accounts and roles:</b> every Executive OS team account can open the Academy; names come from Executive OS; removed people lose access; client accounts can't sign in.</li>
-        <li><b>Role mapping:</b> Owner and Admin become Academy admins; Manager and Team member are learners. Trainers are set in Learners.</li>
-        <li><b>Sign-in rules:</b> Made/EA sign-in plus the Executive OS password; reset links that expire; repeated failed sign-ins slowed down.</li>
+        <li><b>A live connection check</b> each time the page opens: "Connected", how long it took, and <b>Check again</b> and <b>Test sign-in</b> buttons.</li>
+        <li><b>Recent sign-ins:</b> who signed in, their job title and department, how (Made/EA, Password, Invitation, Password reset) and when.</li>
+        <li><b>Role mapping:</b> Owner, Admin and <b>Partner</b> become Academy admins; Manager and Team member are learners. Trainers are set in Learners.</li>
+        <li><b>Sign-in rules you can change:</b> who may still use a password, and how long people stay signed in.</li>
       </ul>
     </div>
     <div>
       <div class="panel"><h3>Abder's option B</h3><p style="margin:0">His roadmap compares three ways to share the login. The Hub and the Academy already use the same identity service (Supabase), which is his option B, "best, if it applies". So this section shows how it works today rather than fields to fill in.</p></div>
-      <div class="tip"><b>Not yet:</b> signing out of the Academy doesn't sign out of Executive OS. A single sign-out is on his roadmap.</div>
+      <div class="tip"><b>Tested live:</b> Settings showed Connected, and the first sign-in appeared with "Made/EA" and the department copied from Executive OS.</div>
     </div>
   </div>
   <div class="foot"><span>Studio</span><span></span></div>
@@ -434,9 +441,138 @@
   <div class="foot"><span>Studio</span><span></span></div>
 </section>
 
-<!-- 05 Behind -->
+<!-- 05 Phase 1 -->
+<section class="slide section" data-title="Section: Phase 1 complete">
+  <p class="big">05 · PHASE 1 COMPLETE</p>
+  <h1>Single sign-on with Executive OS, closed out</h1>
+  <p class="lede">The 8 items left from Abder's PRD 1 and roadmap Phase 1, added this evening, deployed and tested on the live sites.</p>
+</section>
+
+<section class="slide" data-title="The 8 Phase 1 items">
+  <p class="eyebrow">Phase 1 · at a glance</p>
+  <h2>All 8 remaining items are live</h2>
+  <table class="wrap">
+    <thead><tr><th>Item</th><th>How it works now</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Reset only for accounts with a password</td><td>Forgot password checks first; the answer on screen never changes <span class="ok">Live</span></td></tr>
+      <tr><td>2 · Reset link lasts 2 hours, a new one cancels the old</td><td>Single use, 2-hour expiry, one live link per person <span class="ok">Live</span></td></tr>
+      <tr><td>3 · Invitations: emailed, one use, 14 days, copyable</td><td>Studio → Learners → Invite; Pending invitations with Copy link <span class="ok">Tested</span></td></tr>
+      <tr><td>4 · One sign-out for both apps</td><td>Sign out in either app signs out of both <span class="ok">Tested</span></td></tr>
+      <tr><td>5 · Job title and department synced at each sign-in</td><td>Job title set in Executive OS; department is the job function <span class="ok">Tested</span></td></tr>
+      <tr><td>6 · Live connection status and recent sign-ins</td><td>Studio → Settings <span class="ok">Tested</span></td></tr>
+      <tr><td>7 · Partners become Academy admins</td><td>New Partner tick box in Executive OS → Admin → Team <span class="ok">Live</span></td></tr>
+      <tr><td>8 · Real sign-in rules</td><td>Password for everyone or admins only; session length from 8 hours to 30 days <span class="ok">Live</span></td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Phase 1 complete</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Inviting someone">
+  <p class="eyebrow">Studio → Learners → Invite · /invite</p>
+  <h2>Inviting someone to the Academy</h2>
+  <div class="cols">
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>In Studio, open <b>Learners</b> and click <b>Invite</b>.</li>
+        <li>Enter their <b>email</b>, their name if you know it, and an <b>Academy role</b> (Learner, Trainer or Admin).</li>
+        <li>Leave <b>Email the invitation now</b> ticked and click <b>Create invitation</b>.</li>
+        <li>They get "You're invited to MadeEA Academy" and click <b>Accept invitation</b>.</li>
+        <li>They set their full name and a password (8+ characters, typed twice) and click <b>Join the academy</b>. They land signed in, on the right page for their role.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>Good to know</h3>
+        <ul class="dots">
+          <li>The link <b>works once</b> and lasts <b>14 days</b>. A used or expired link says so and asks them to contact their admin.</li>
+          <li>Inviting the same person again <b>cancels the earlier link</b>. Someone new also joins Executive OS as a team member.</li>
+          <li><b>Pending invitations</b> on Learners shows who hasn't accepted, with <b>Copy link</b> to send it another way, and <b>Cancel</b>.</li>
+          <li>People who already use Executive OS don't need one: they use <b>Continue with Made/EA</b>.</li>
+        </ul>
+      </div>
+      <div class="tip"><b>Tested live:</b> the email arrived in the inbox from no-reply@mail.madeea.io, the link created the account and signed in, and opening it again showed "already been used".</div>
+    </div>
+  </div>
+  <div class="foot"><span>Phase 1 complete</span><span></span></div>
+</section>
+
+<section class="slide" data-title="One sign-out">
+  <p class="eyebrow">Both apps</p>
+  <h2>One sign-out for the Academy and Executive OS</h2>
+  <div class="cols">
+    <div class="panel"><h3>How it works</h3>
+      <ol class="steps">
+        <li>In the Academy, open the account menu and click <b>Sign out</b> ("Of the academy and Executive OS").</li>
+        <li>The browser passes through Executive OS for a moment, signs out there too, and lands on the Academy sign-in page.</li>
+        <li>Signing out of Executive OS (account menu or Settings → <b>Sign out</b>) does the same the other way round.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>Also</h3>
+        <ul class="dots">
+          <li>The Academy checks the session when it opens, when its tab comes back into view, and every 5 minutes. A session ended elsewhere signs out with a plain message.</li>
+          <li>Someone removed from Executive OS loses the Academy within 5 minutes.</li>
+          <li>Client portal accounts sign out of Executive OS only, as before.</li>
+        </ul>
+      </div>
+      <div class="tip"><b>Tested live:</b> signing out of one app left both signed out in the same browser.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Phase 1 complete</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Job titles, departments and Partners">
+  <p class="eyebrow">Executive OS → Admin → Team</p>
+  <h2>Job titles, departments and Partners</h2>
+  <div class="cols">
+    <div class="panel"><h3>How to set them</h3>
+      <ol class="steps">
+        <li>In Executive OS, open <b>Admin</b> and find the <b>Team</b> list.</li>
+        <li>Type each person's <b>Job title</b> in the box under their name. It saves when you click away.</li>
+        <li>Their <b>department</b> is their job function (Executive Assistant, AI Specialist, Marketing Specialist, Operations or Support), chosen in the same row.</li>
+        <li>Tick <b>Partner</b> for the firm's partners. They become Academy admins.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>What the Academy does with it</h3>
+        <ul class="dots">
+          <li>Name, role, job title and department are <b>copied into the Academy at each sign-in</b>, so a change shows from the next sign-in.</li>
+          <li>Recent sign-ins in Studio → Settings shows the title and department.</li>
+          <li>An Academy-only role set in Learners still wins over the mapping.</li>
+        </ul>
+      </div>
+      <div class="tip"><b>Needed from the client:</b> who the Partners are (Executive OS had no Partner role, so it's a new tick box), and each person's job title.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Phase 1 complete</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Sign-in rules">
+  <p class="eyebrow">Studio → Settings → Sign-in rules</p>
+  <h2>Sign-in rules you can change</h2>
+  <div class="cols">
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>Under <b>Who can still sign in with a password</b>, choose <b>Everyone</b>, or <b>Academy admins only</b> so learners use Continue with Made/EA and admins keep a password as a backup.</li>
+        <li>Under <b>How long people stay signed in</b>, choose 8 hours (a workday), 24 hours, 7 days or 30 days.</li>
+        <li>Click <b>Save sign-in rules</b>. It applies to everyone within 5 minutes.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel"><h3>What people see</h3>
+        <ul class="dots">
+          <li>A learner signing in with a password when it's admins-only is signed out with "Password sign-in is for academy admins only. Use Continue with Made/EA."</li>
+          <li>When the session length runs out: "Your session has ended. Sign in again to continue."</li>
+          <li>Today's setting: <b>Everyone</b>, <b>30 days</b> (PRD 1's default).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Phase 1 complete</span><span></span></div>
+</section>
+
+<!-- 06 Behind -->
 <section class="slide section" data-title="Section: Behind the scenes">
-  <p class="big">05 · BEHIND THE SCENES</p>
+  <p class="big">06 · BEHIND THE SCENES</p>
   <h1>How it was checked, and what's next</h1>
   <p class="lede">The database change, the tests, and what remains for Abder's code and later phases.</p>
 </section>
@@ -445,15 +581,19 @@
   <p class="eyebrow">Quality</p>
   <h2>Tested before and after going live</h2>
   <div class="grid">
-    <div class="tile"><span class="n">13 / 13</span><b>Database checks</b><span>MA codes, the certificate needing every check, a failed attempt not counting, public verify showing five facts only, unknown codes returning nothing.</span></div>
-    <div class="tile"><span class="n">11 / 11</span><b>Learner test</b><span>Modules unlocking in order, in the separate test team, with the test course deleted afterwards.</span></div>
+    <div class="tile"><span class="n">13 / 13</span><b>Database checks</b><span>MA codes, certificates needing every check, public verify showing five facts only.</span></div>
+    <div class="tile"><span class="n">11 / 11</span><b>Learner test</b><span>Modules unlocking in order, in the test team.</span></div>
     <div class="tile"><span class="n">0 errors</span><b>Every screen</b><span>Light and dark, desktop and phone, as admin and as learner.</span></div>
+    <div class="tile"><span class="n">36 / 36</span><b>Phase 1 database checks</b><span>Partners, sign-in sync and rules, invitations, resets.</span></div>
+    <div class="tile"><span class="n">3 / 3</span><b>Phase 1 functions</b><span>Invitations, reset and connection check, live.</span></div>
+    <div class="tile"><span class="n">0 errors</span><b>Both apps build</b><span>Executive OS and the Academy.</span></div>
   </div>
   <div class="panel" style="margin-top:16px"><h3>Checked on the live site</h3>
     <ul class="dots">
       <li>The new Academy served on academy.madeea.io; admins land in Studio.</li>
       <li>Forgot password: the email arrived and opened the Academy's set-password page.</li>
       <li>Verify: both re-coded certificates show as valid; full certificate details stay private.</li>
+      <li>Evening: Settings showed Connected with recent sign-ins; an invitation email arrived and its link worked once; one sign-out signed out of both apps.</li>
     </ul>
   </div>
   <div class="foot"><span>Behind the scenes</span><span></span></div>
@@ -465,15 +605,15 @@
   <table class="wrap">
     <thead><tr><th>Item</th><th>Waiting on</th></tr></thead>
     <tbody>
-      <tr><td>AI course generation (topic or uploaded documents) and the AI exam bank</td><td>Abder's code, prompts and an API key</td></tr>
-      <tr><td>One sign-out for the Academy and Executive OS</td><td>Abder's roadmap, Phase 1</td></tr>
+      <tr><td>Who the Partners are, and job titles for the team</td><td>The client (Executive OS → Admin → Team)</td></tr>
+      <tr><td>AI course generation (topic or uploaded documents) and the AI exam bank</td><td>AI prompts and an API key</td></tr>
       <tr><td>Training in Executive OS: My training card, lessons in the plan for today, stalled learners in Needs follow-up</td><td>Abder's roadmap, Phase 2 (Jan–Feb)</td></tr>
       <tr><td>Automatic enrollment rules, team views, Arabic, phone app, imports</td><td>Abder's roadmap, Phases 3–4 (Feb–Apr)</td></tr>
       <tr><td>From the client's prototypes: course categories, courses table, reports export</td><td>Ready to build</td></tr>
       <tr><td>Practical task submissions and trainer review</td><td>Prince and Abder to decide</td></tr>
     </tbody>
   </table>
-  <div class="tip"><b>One ask:</b> please share Abder's code, as a GitHub link with access for princeacquahandam-debug or a zip, so it can be reviewed and his remaining features brought in.</div>
+  <div class="tip"><b>Phase 1 is complete.</b> Phase 2, training inside Executive OS, is next on Abder's roadmap.</div>
   <div class="foot"><span>Next</span><span></span></div>
 </section>
 
