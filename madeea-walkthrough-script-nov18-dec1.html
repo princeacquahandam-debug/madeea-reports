@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MadeEA Walkthrough Script</title>
+<meta name="description" content="Walkthrough script for Executive OS and the MadeEA Academy: what to show and say for everything built and updated from 18 November to 1 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  /* Same look as the 30 September report, so the series reads as one. */
+  :root {
+    --bg: #f5f6f8; --surface: #ffffff; --ink: #151821; --muted: #5a6172; --line: #e0e3e9;
+    --accent: #d84e0f; --accent-soft: #fdeee6;
+    --live: #17804f; --live-soft: #e3f4ec;
+    --wait: #946200; --wait-soft: #fbf1d6;
+    --prog: #2557b8; --prog-soft: #e6eefc;
+    --shadow: 0 1px 2px rgba(21, 24, 33, 0.05), 0 8px 24px rgba(21, 24, 33, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0f1218; --surface: #171b24; --ink: #eceef3; --muted: #9ba3b4; --line: #2a303d;
+      --accent: #ff7036; --accent-soft: #3a2116;
+      --live: #4cc98d; --live-soft: #143024; --wait: #e8c25a; --wait-soft: #332a12; --prog: #8fb2ff; --prog-soft: #18233a;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1218; --surface: #171b24; --ink: #eceef3; --muted: #9ba3b4; --line: #2a303d;
+    --accent: #ff7036; --accent-soft: #3a2116;
+    --live: #4cc98d; --live-soft: #143024; --wait: #e8c25a; --wait-soft: #332a12; --prog: #8fb2ff; --prog-soft: #18233a;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 820px; margin: 0 auto; padding-inline: 20px; padding-block: 48px 72px; display: flex; flex-direction: column; gap: 40px; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.86em; }
+
+  header { display: flex; flex-direction: column; gap: 14px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(30px, 5vw, 42px); font-weight: 800; letter-spacing: -0.02em; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 62ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--muted); }
+  .meta strong { color: var(--ink); font-weight: 600; }
+
+  .summary, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .summary h2, .panel h2 { font-size: 20px; font-weight: 700; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .stat b { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 540px; }
+  th { text-align: left; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; color: var(--muted); width: 28px; }
+  td a { color: inherit; text-decoration: none; font-weight: 600; }
+  td a:hover { color: var(--accent); }
+
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .p-live { color: var(--live); background: var(--live-soft); }
+  .p-live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
+  .p-wait { color: var(--wait); background: var(--wait-soft); }
+  .p-prog { color: var(--prog); background: var(--prog-soft); }
+  .p-src { color: var(--muted); background: var(--bg); border: 1px solid var(--line); }
+
+  section.item { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--line); }
+  .item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 24px; }
+  .item-head .num { font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .item h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; width: 100%; }
+  .item h3 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .block { display: flex; flex-direction: column; gap: 8px; }
+  .block p, .block li { max-width: 66ch; }
+  ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  li::marker { color: var(--accent); }
+
+  .notice { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+
+  .compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .compare > div { border: 1px solid var(--line); border-radius: 12px; padding: 16px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+  .compare h4 { margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .compare .before h4 { color: var(--muted); }
+  .compare .after { border-color: var(--accent); }
+  .compare .after h4 { color: var(--accent); }
+  .compare ul { font-size: 15px; }
+  .compare .before li { color: var(--muted); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 11px; }
+
+  .chat { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+  .bubble { padding: 10px 14px; border-radius: 14px; max-width: 520px; }
+  .bubble.you { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 4px; }
+  .bubble.her { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .chat-label { font-size: 12px; color: var(--muted); }
+
+  .steps { counter-reset: s; list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+  .steps li::before { content: counter(s); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .steps li.done::before { content: "✓"; color: var(--live); }
+  td.hash { white-space: nowrap; }
+  td.hash a { font-weight: 500; color: var(--accent); }
+  footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+  /* Screenshots */
+  figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); }
+  figcaption { font-size: 14px; color: var(--muted); }
+  .shots { display: grid; gap: 16px; }
+  .shots.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 560px) {
+    .page { padding-block: 32px 56px; gap: 32px; }
+    .stats { grid-template-columns: 1fr; }
+    .compare { grid-template-columns: 1fr; }
+    .summary, .panel { padding: 18px; }
+    .shots.two { grid-template-columns: 1fr; }
+  }
+  .muted { color: var(--muted); font-size: 13px; font-weight: 400; }
+
+  /* Walkthrough script: Show / Say stops */
+  h2.part { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; border-top: 2px solid var(--accent); padding-top: 24px; margin: 8px 0 -8px; }
+  section.stop { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); }
+  section.stop h3 { display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-weight: 700; flex-wrap: wrap; }
+  section.stop h3 .n { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 800; }
+  section.stop h3 .t { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+  .show, .say { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; font-size: 15px; }
+  .show b, .say b { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 3px; }
+  .show b { color: var(--muted); }
+  .say b { color: var(--accent); }
+  .say { background: var(--accent-soft); border-radius: 8px; padding: 10px 12px; }
+  .note { font-size: 14px; color: var(--muted); margin: 0; }
+  .aside { border: 1px dashed var(--line); border-radius: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  @media (max-width: 560px) { .show, .say { grid-template-columns: 1fr; gap: 2px; } section.stop { padding: 16px; } }
+</style>
+<body>
+<div class="page">
+
+  <header>
+    <span class="eyebrow">MadeEA · Walkthrough script</span>
+    <h1>What's new in Executive OS and the MadeEA Academy, 18 November to 1 December</h1>
+    <p class="lede">A talk track for a live walkthrough of everything built and updated in the last two weeks. Each stop says where to click (<b>Show</b>) and what to say (<b>Say</b>). Executive OS takes about 20 minutes, the Academy about 15, with 10 minutes for questions.</p>
+    <div class="meta">
+      <span>Covers <strong>18 Nov to 1 Dec 2026</strong></span>
+      <span>Executive OS <strong>hub.madeea.io</strong></span>
+      <span>Academy <strong>academy.madeea.io</strong></span>
+    </div>
+  </header>
+
+  <section class="summary" aria-labelledby="sum-h">
+    <h2 id="sum-h">Running order</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Part</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td><a href="#setup">Before you start</a></td><td>5 min before</td></tr>
+          <tr><td class="num">1</td><td><a href="#hub">Executive OS: what's new</a> (10 stops)</td><td>20 min</td></tr>
+          <tr><td class="num">2</td><td><a href="#academy">MadeEA Academy: what's new</a> (10 stops)</td><td>15 min</td></tr>
+          <tr><td class="num">3</td><td><a href="#close">Closing and likely questions</a></td><td>10 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="item" id="setup" aria-labelledby="h-setup">
+    <div class="item-head"><span class="num">0</span><h2 id="h-setup">Before you start</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Open</th><th>How</th></tr></thead>
+        <tbody>
+          <tr><td>Executive OS</td><td>hub.madeea.io, signed in as an owner or admin, so Approvals, Team today and Admin show</td></tr>
+          <tr><td>An assistant's view</td><td>A team member test account in a private window, for Approvals from the assistant's side</td></tr>
+          <tr><td>A client's view</td><td>A client test login, for the portal comments and hours</td></tr>
+          <tr><td>The Academy</td><td>Opened from Executive OS (Learn, then MadeEA Academy), so the one-click sign-in shows live</td></tr>
+          <tr><td>A learner's view</td><td>A learner test account, for the course player and certificates</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Use the test team for anything you click live. Never open real client mail or saved passwords on a shared screen.</p>
+  </section>
+
+  <h2 class="part" id="hub">Part 1 · Executive OS</h2>
+
+  <section class="stop">
+    <h3><span class="n">1</span>Opening <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>The Dashboard, signed in.</span></div>
+    <div class="say"><b>Say</b><span>"Over the last two weeks Executive OS was tested end to end by an independent QA tester, every problem found was fixed, and several things the team asked for were added: Approvals, client messages, a better clock, end-of-day emails to the team leads, and job titles and Partners for the Academy. I'll show each one where you'd use it."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">2</span>Faster and steadier <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>Sign out and back in. Point at a counter showing a grey dash while it loads. Type a wrong address, such as /abc.</span></div>
+    <div class="say"><b>Say</b><span>"Sign-in now takes about two seconds, and the Hub downloads half as much as before. The tester found that signed-in people were sometimes told to sign in, and owners' menus vanished. One cause sat behind all three, and it's fixed. Numbers show a dash until they've loaded instead of a misleading zero, and a wrong address says Page not found."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">3</span>The clock and Team today <span class="t">3 min</span></h3>
+    <div class="show"><b>Show</b><span>Pick a client in the sidebar, click Clock in, answer "What is today for?", then Pause and Resume. As an admin, open Team today, then Whose timesheet on the Time page.</span></div>
+    <div class="say"><b>Say</b><span>"Each shift now records which client it's for, so clients see their assistant's hours. Pause is a real break and no longer ends the shift. On a bad connection the clock gives up after 15 seconds and says so. Owners see the whole team on Team today: on shift and for which client, on a break, or clocked out, refreshed every minute. Whose timesheet lets an admin check or correct a shift."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">4</span>Approvals: the assistant's side <span class="t">2 min</span></h3>
+    <div class="show"><b>Show</b><span>As the test assistant: open a task, tick <i>Needs approval before it can be completed</i>, then drag it to Review. Try dragging it to Done to show the message.</span></div>
+    <div class="say"><b>Say</b><span>"Work that needs sign-off is marked once. When it's ready, the assistant moves it to Review and the owners are told. If they try to mark it Done early, the Hub explains why it can't and tells them where it will be approved. Sent-back work shows an amber tag with the reason, and once it's resubmitted the tag says Resubmitted."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">5</span>Approvals: the owner's side <span class="t">2 min</span></h3>
+    <div class="show"><b>Show</b><span>The bell ("Waiting for approval"), then Work, Approvals: Waiting, Sent back, Approved. Click Send back, type a note, then Approve another.</span></div>
+    <div class="say"><b>Say</b><span>"Everything waiting for sign-off is on one page. Approve, or Send back with a note: the task returns to In progress with the note on it. Only owners and admins can approve, and the database enforces that, so even the person who did the work can't approve their own. Send-back notes are never shown to the client."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">6</span>Client messages <span class="t">2 min</span></h3>
+    <div class="show"><b>Show</b><span>The bell ("Message from…"), then Work, Client messages. Open a conversation and reply.</span></div>
+    <div class="say"><b>Say</b><span>"Clients could always message their assistant or escalate to leadership from their portal, but those messages had nowhere to land. Now there's a page and a bell alert for each. Assistants see their clients' channels and leadership sees escalations. An assistant never sees an escalation about themselves."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">7</span>Edit what you saved, and real names <span class="t">2 min</span></h3>
+    <div class="show"><b>Show</b><span>Tasks, Routines, the pencil on a routine. The pencil on a saved login in Password Manager (don't reveal it). Settings, Account, Edit name.</span></div>
+    <div class="say"><b>Say</b><span>"Routines, saved logins and client notes can now be edited instead of deleted and redone. Routines also now create their tasks on schedule, which the tester found they never had. People are shown by name everywhere, not by email, and new accounts ask for a name. Deleting a client asks first."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">8</span>End-of-day reports by email <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>EOD reports, My report, then Submit report. Show an example email if you have one.</span></div>
+    <div class="say"><b>Say</b><span>"When an assistant submits their end-of-day report, the team leads get an email within a minute: what was done, blockers and tomorrow's plan, with a link to the report. One email per assistant per day. It only works if reports are filed in the Hub, so please keep submitting them there."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">9</span>The client portal <span class="t">2 min</span></h3>
+    <div class="show"><b>Show</b><span>In the Hub, a task comment with <i>Visible to client</i> ticked. Then the client login: the same task with the comment, Daily reports with hours, then reload a section to show it stays put.</span></div>
+    <div class="say"><b>Say</b><span>"Clients can now read and add comments on their tasks. Agency comments stay internal unless someone ticks Visible to client, and those carry a Client sees this tag. Clients see their assistant's hours and each day's work, while the assistant's written report stays private. Every portal section has its own address, so reload and Back work."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">10</span>Team: job titles, Partners, one sign-out <span class="t">2 min</span></h3>
+    <div class="show"><b>Show</b><span>Admin, Team: the Job title box and the Partner tick box on a row. Then the account menu, Sign out.</span></div>
+    <div class="say"><b>Say</b><span>"Each person now has a job title, and Partners have their own tick box. Both carry into the Academy, where Partners become Academy admins. Signing out of Executive OS now signs out of the Academy too. We just need the list of Partners and everyone's job titles to fill these in."</span></div>
+  </section>
+
+  <div class="aside">
+    <b>Behind the scenes (say, don't show)</b>
+    <ul>
+      <li><b>Testing:</b> an independent QA tester ran seven rounds in a separate test team, so tests never touched real data. Every serious problem was fixed and re-tested.</li>
+      <li><b>Security:</b> a pre-check for Google's security assessment closed every finding. Old sign-in functions were removed, stored Google tokens are encrypted, and there are no known library issues.</li>
+      <li><b>Email:</b> Hub emails come from no-reply@mail.madeea.io and pass every sender check.</li>
+      <li><b>AI costs:</b> tracked in dollars, with a 50-cent daily cap per person and a morning alert if the average passes 25 cents.</li>
+    </ul>
+  </div>
+
+  <h2 class="part" id="academy">Part 2 · MadeEA Academy</h2>
+
+  <section class="stop">
+    <h3><span class="n">1</span>One click in <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>In Executive OS, Learn, then MadeEA Academy. A new tab opens, signed in, in Studio.</span></div>
+    <div class="say"><b>Say</b><span>"The Academy was rebuilt to Abder's designs and requirements, and Phase 1 of his roadmap is complete: one login for both apps. Nobody needs a second password. Admins land in Studio and learners on My Learning."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">2</span>The new sign-in page <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>academy.madeea.io in a private window: the orange brand panel, Continue with Made/EA, then the folded email form. Switch the device to dark mode if you can.</span></div>
+    <div class="say"><b>Say</b><span>"This is Abder's design: his colours and fonts, light and dark, desktop and phone. One button signs in through Executive OS. Email and password stay as a backup, and a wrong login never says whether the email or the password was wrong."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">3</span>Forgot password <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>Forgot your password?, enter an email, Send reset link.</span></div>
+    <div class="say"><b>Say</b><span>"The reply on screen is always the same, so nobody can check who has an account. A link goes only to accounts that have a password. It works once, lasts two hours, and asking again cancels the earlier link. The password is shared with Executive OS."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">4</span>The learner Overview <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>The learner account: % overall, the streak, Continue and Resume, the stats row, Recent scores. Then Profile, Theme.</span></div>
+    <div class="say"><b>Say</b><span>"A learner sees their progress, their streak of days in a row, and exactly where to pick up. Each learning path shows Not started, In progress or Certified, and anyone can pick light or dark."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">5</span>Made Ready, and modules in order <span class="t">3 min</span></h3>
+    <div class="show"><b>Show</b><span>The Made Ready path: Day 1, Day 2, Day 3. Resume a lesson, flip a flashcard, point at a locked module, then open "Scenario: five requests before 10 AM".</span></div>
+    <div class="say"><b>Say</b><span>"Made Ready is live for the team as three day courses: 10 modules, 48 lessons and 50 flashcards. The client reviewed every page against the source document and signed it off. Modules now open in order: the next one opens only when every lesson is read and the check is passed at 80 percent, with unlimited retries. The scenario lesson came from a learner's review. They prioritise five requests from a CEO's morning, then compare with a worked answer."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">6</span>Certificates anyone can verify <span class="t">2 min</span></h3>
+    <div class="show"><b>Show</b><span>Certificates: the MA code, Copy verification link, Download PDF. Then academy.madeea.io/verify, paste the code, Check.</span></div>
+    <div class="say"><b>Say</b><span>"A certificate now needs every lesson and every check passed. Each one carries an MA code, and anyone, such as a client or HR, can check it with no sign-in. The page shows only the name, path, date, score and code."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">7</span>Studio and Create with AI <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>The Studio sidebar: Courses, Learning Paths, Learners, Reports. Then Create with AI: fill a topic, then Start blank instead.</span></div>
+    <div class="say"><b>Say</b><span>"Studio follows Abder's layout. Create with AI matches his screen and already builds a course outline to write into. The AI writing switches on once the prompts and an API key are added."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">8</span>Inviting someone <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>Learners, Invite (don't send), then Pending invitations with Copy link and Cancel.</span></div>
+    <div class="say"><b>Say</b><span>"The team doesn't need invitations: they use Continue with Made/EA. For anyone new, the invitation is emailed from MadeEA, works once and lasts 14 days. Pending invitations shows who hasn't joined, and the link can be copied and sent another way."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">9</span>Studio Settings: sign-on, roles and rules <span class="t">2 min</span></h3>
+    <div class="show"><b>Show</b><span>Settings: Connected, Recent sign-ins, Role changes, Role mapping, Sign-in rules.</span></div>
+    <div class="say"><b>Say</b><span>"A live check confirms the link to Executive OS each time the page opens. Recent sign-ins shows who signed in, how, and their job title and department. Role changes logs every change to someone's Academy role and who made it, including who added a new person. Owners, Admins and Partners are Academy admins. You can choose who may still use a password and how long people stay signed in, from 8 hours to 30 days."</span></div>
+  </section>
+
+  <section class="stop">
+    <h3><span class="n">10</span>One sign-out, and new hires <span class="t">1 min</span></h3>
+    <div class="show"><b>Show</b><span>The account menu, Sign out ("Of the academy and Executive OS"), then refresh the Executive OS tab.</span></div>
+    <div class="say"><b>Say</b><span>"Signing out of either app signs out of both. Someone removed from Executive OS loses the Academy within five minutes. And Abder's test for Phase 1 passed live: a new person added in Executive OS opened the Academy straight away, with no invitation and no new password."</span></div>
+  </section>
+
+  <section class="item" id="close" aria-labelledby="h-close">
+    <div class="item-head"><span class="num">3</span><h2 id="h-close">Closing and likely questions</h2></div>
+    <div class="say"><b>Say</b><span>"So in two weeks: Executive OS was tested and hardened, with Approvals, client messages, a better clock and emailed reports, and the Academy was rebuilt to Abder's designs with Phase 1 complete. Next on his roadmap is Phase 2: training inside Executive OS."</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Question</th><th>Short answer</th></tr></thead>
+        <tbody>
+          <tr><td>Who can approve work?</td><td>Owners and admins only. The database refuses anyone else.</td></tr>
+          <tr><td>Do clients see our internal notes?</td><td>No. Comments stay internal unless ticked Visible to client, and send-back notes never show.</td></tr>
+          <tr><td>Can managers read an assistant's email?</td><td>No. Each mailbox is readable only by its owner.</td></tr>
+          <tr><td>What's recorded during a shift?</td><td>Screenshots and activity counts, only while clocked in. Typing is counted, never captured.</td></tr>
+          <tr><td>How are AI costs kept in check?</td><td>A 50-cent daily cap per person, costs tracked in dollars, and an alert.</td></tr>
+          <tr><td>What happens when someone leaves?</td><td>Remove them in Admin. They lose Executive OS at once and the Academy within five minutes.</td></tr>
+          <tr><td>Why no OpenID Connect setup?</td><td>Both apps share one identity service, Abder's option B. His roadmap says it gives the same result.</td></tr>
+          <tr><td>Can sessions end after a workday?</td><td>Yes, one setting in Studio Settings: 8 hours instead of 30 days, once confirmed.</td></tr>
+          <tr><td>Can AI write courses?</td><td>The page is ready. It needs the AI prompts and an API key.</td></tr>
+          <tr><td>What's needed from us?</td><td>The Partners and everyone's job titles, and the session-length decision.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>MadeEA walkthrough script, 18 November to 1 December 2026. Daily detail: <a href="index.html">all reports</a>.</footer>
+</div>
+</body>
+</html>
