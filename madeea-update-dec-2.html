@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new, 2 Dec: Tasks and the Academy learner screens</title>
+<meta name="description" content="Walkthrough of every change on 2 December 2026: new task details, activity log and AI pop-ups in Executive OS, and the Academy learner screens built to the Learner PRD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f6f7; --surface: #ffffff; --surface-2: #f1f1f3; --text: #1c1c1e; --muted: #5f5f66; --faint: #74747a;
+    --line: #e5e5e9; --accent: #d2562b; --accent-ink: #b8471f; --accent-soft: #fbece5; --good: #16804b; --good-soft: #e6f4ec;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+      --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+    --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-ink); }
+
+  /* ── deck chrome ── */
+  .bar { position: fixed; inset: 0 0 auto 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
+  .brand { font-weight: 800; letter-spacing: .02em; }
+  .brand b { color: var(--accent); }
+  .bar .spacer { flex: 1; }
+  .bar .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+  .btn { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px;
+    height: 34px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .progress { position: fixed; top: 56px; left: 0; height: 3px; background: var(--accent); width: 0; transition: width .25s; z-index: 10; }
+
+  .deck { padding: 80px 20px 40px; }
+  .slide { max-width: 1080px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 44px 52px; min-height: calc(100vh - 140px); display: flex; flex-direction: column; }
+  .js .slide { display: none; }
+  .js .slide.on { display: flex; animation: in .25s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; }
+  h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 64ch; }
+  h2 + .cols, h2 + table, h2 + .grid { margin-top: 18px; }
+  .where { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); background: var(--surface-2);
+    border-radius: 999px; padding: 4px 12px; margin: 0 0 22px; width: fit-content; }
+  .where b { color: var(--text); font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+  .panel { background: var(--surface-2); border-radius: 14px; padding: 20px 22px; }
+  .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin: 0 0 12px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  ul.dots { margin: 0; padding: 0 0 0 18px; }
+  ul.dots li { margin-bottom: 8px; }
+  ul.dots li::marker { color: var(--accent); }
+  .tip { margin-top: 18px; background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .tip b { color: var(--accent-ink); }
+  .ok { background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tile { background: var(--surface-2); border-radius: 14px; padding: 18px; }
+  .tile b { display: block; margin-bottom: 4px; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .tile .n { color: var(--accent-ink); font-weight: 800; font-size: 13px; letter-spacing: .08em; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; width: 50%; }
+  table.tight td { padding: 6px 10px; font-size: 14px; }
+  .foot { margin-top: auto; padding-top: 22px; color: var(--faint); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; }
+  .section { justify-content: center; }
+  .section .big { font-size: 15px; font-weight: 800; color: var(--accent-ink); letter-spacing: .14em; }
+  .kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: 13px; background: var(--surface); }
+
+  /* ── overview ── */
+  .overview { position: fixed; inset: 56px 0 0 0; background: var(--bg); overflow: auto; padding: 24px 20px; display: none; z-index: 9; }
+  .overview.open { display: block; }
+  .overview .list { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .overview button { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .overview button:hover { border-color: var(--accent); }
+  .overview button small { display: block; color: var(--faint); font-size: 12px; }
+
+  /* ── phone: no deck, one long page ── */
+  @media (max-width: 860px) {
+    .js .slide { display: flex; animation: none; }
+    .slide { padding: 26px 18px; min-height: 0; margin-bottom: 14px; border-radius: 14px; }
+    .cols, .grid { grid-template-columns: 1fr; }
+    .bar .nav, .bar .count, .progress { display: none; }
+    .lede { font-size: 17px; }
+    td:first-child { white-space: normal; }
+  }
+  @media print {
+    .bar, .progress, .overview { display: none !important; }
+    .deck { padding: 0; }
+    .js .slide, .slide { display: flex !important; break-after: page; min-height: 0; box-shadow: none; }
+  }
+  figure { margin: 0; } figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="brand">MADE<b>/</b>EA · What's new, 2 Dec</span>
+  <span class="spacer"></span>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button class="btn nav" id="prev" aria-label="Previous slide">‹ Back</button>
+  <button class="btn nav" id="next" aria-label="Next slide">Next ›</button>
+  <button class="btn" id="all">All slides</button>
+  <button class="btn" id="theme" aria-label="Switch light or dark">◐</button>
+</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview" role="dialog" aria-label="All slides"><div class="list" id="list"></div></div>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-title="Title">
+  <p class="eyebrow">Executive OS and the Academy · 2 December 2026</p>
+  <h1>New task details, and the Academy's learner side rebuilt</h1>
+  <p class="lede">Every change that went live today, and how to use it. Two parts: the task changes asked for on the 1 December call with Abder, and the learner screens from Abder's <b>Learner PRD</b> and <b>Learner Screens</b> deck. Both are live on hub.madeea.io and academy.madeea.io.</p>
+  <div class="grid">
+    <div class="tile"><span class="n">EXECUTIVE OS</span><b>Tasks</b><span>AI results in a pop-up, an activity log on every task, and four new task fields.</span></div>
+    <div class="tile"><span class="n">ACADEMY</span><b>9 learner screens</b><span>Overview, path, lesson, flashcards, check, final assessment, certificates, certificate, profile.</span></div>
+    <div class="tile"><span class="n">RULES</span><b>Enforced by the database</b><span>Locked courses can't be opened by link, every question must be answered, and the timer can't be cheated.</span></div>
+  </div>
+  <div class="tip"><b>About the screenshots:</b> the Academy pictures use sample learners (Lina, Sara, Nora), not real people's progress.</div>
+  <div class="foot"><span>Use <span class="kbd">←</span> <span class="kbd">→</span> or the buttons to move. "All slides" jumps anywhere.</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Everything at a glance">
+  <p class="eyebrow">At a glance</p>
+  <h2>What changed today</h2>
+  <table class="wrap tight">
+    <thead><tr><th>Change</th><th>Where it came from</th></tr></thead>
+    <tbody>
+      <tr><td>AI results open in a pop-up in the middle of the screen</td><td>1 Dec call with Abder</td></tr>
+      <tr><td>Activity log on every task: who changed what, and time spent in each stage</td><td>1 Dec call with Abder</td></tr>
+      <tr><td>New task fields: start date, estimate, support needed from, waiting on</td><td>1 Dec call with Abder</td></tr>
+      <tr><td>Learner Overview: continue card, stats, weekly goal, paths, scores, activity</td><td>Learner PRD · LE-1</td></tr>
+      <tr><td>Path page as a timeline, with course ratings and reviews</td><td>Learner PRD · LE-2</td></tr>
+      <tr><td>Lesson player in focus mode, with contents and locked courses</td><td>Learner PRD · LE-3</td></tr>
+      <tr><td>Flashcards and the knowledge check</td><td>Learner PRD · LE-4, LE-5</td></tr>
+      <tr><td>Timed final assessment that survives a refresh</td><td>Learner PRD · LE-6</td></tr>
+      <tr><td>Certificates list and the new certificate design</td><td>Learner PRD · LE-7, LE-8</td></tr>
+      <tr><td>Profile and settings, theme saved to the account</td><td>Learner PRD · LE-9</td></tr>
+      <tr><td>Phone layout with a bottom bar</td><td>Learner PRD · quality requirements</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>At a glance</span><span></span></div>
+</section>
+
+<!-- 01 Executive OS -->
+<section class="slide section" data-title="Section: Executive OS tasks">
+  <p class="big">01 · EXECUTIVE OS · TASKS</p>
+  <h1>Tasks, from the 1 December call</h1>
+  <p class="lede">Three changes Abder asked for: AI answers that don't push the page around, a full history on every task, and the details a manager needs to plan the work.</p>
+</section>
+
+<section class="slide" data-title="AI results in a pop-up">
+  <p class="eyebrow">Executive OS · Tasks</p>
+  <h2>AI results open in a pop-up</h2>
+  <p class="where">Where: <b>Work → Tasks</b>, buttons <b>Prioritize board</b>, <b>Break down a task</b>, <b>Find stuck tasks</b></p>
+  <div class="cols">
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>Open <b>Tasks</b> and click one of the three orange AI buttons above the board.</li>
+        <li>Madeline's answer opens in a <b>pop-up in the middle of the screen</b>. The board stays where it was.</li>
+        <li>Apply the suggestions you want (for example <b>Keep all</b> to add the steps to the checklist), or close the pop-up to change nothing.</li>
+      </ol>
+    </div>
+    <div class="panel"><h3>What changed</h3>
+      <ul class="dots">
+        <li>Before, the answer appeared inside the page and pushed the board down.</li>
+        <li><b>Find stuck tasks</b> uses the same pop-up, with a one-click fix for each task.</li>
+        <li>The side panel for Madeline's chat is unchanged.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Executive OS</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Task activity log">
+  <p class="eyebrow">Executive OS · Tasks</p>
+  <h2>An activity log on every task</h2>
+  <p class="where">Where: open any task → under <b>Comments</b>, <b>Activity log</b></p>
+  <div class="cols">
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>Click a task card to open it.</li>
+        <li>Scroll below <b>Comments</b> and click <b>Activity log (N)</b> to open it.</li>
+        <li>Each line shows who did what and the exact time. At the top: <b>how long the task spent in each stage</b> (To do, In progress, Waiting, Review).</li>
+      </ol>
+    </div>
+    <div class="panel"><h3>What is recorded</h3>
+      <ul class="dots">
+        <li>Created, stage, priority and due date changes, blocked and unblocked, comments, approvals and returns (as before).</li>
+        <li><b>New:</b> assigned, renamed, client changed, start date, estimate, support, waiting on, depends on, checklist, needs approval and notes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>Why it helps:</b> a manager can see where a task got stuck and for how long, without asking.</div>
+  <div class="foot"><span>Executive OS</span><span></span></div>
+</section>
+
+<section class="slide" data-title="New task fields">
+  <p class="eyebrow">Executive OS · Tasks</p>
+  <h2>Four new task fields</h2>
+  <p class="where">Where: open any task → its details</p>
+  <table class="wrap">
+    <thead><tr><th>Field</th><th>What it's for</th></tr></thead>
+    <tbody>
+      <tr><td>Start date</td><td>When the work begins. The due date is when it ends.</td></tr>
+      <tr><td>Estimate (hours)</td><td>How long the task should take, to compare with time tracked.</td></tr>
+      <tr><td>Support needed from</td><td>Up to 10 people whose help is needed.</td></tr>
+      <tr><td>Waiting on</td><td>The person currently holding the task up.</td></tr>
+      <tr><td>Depends on task</td><td>Renamed from "Waiting on task", so it isn't confused with the person field.</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>All optional.</b> Existing tasks are unchanged; fill these in when they help.</div>
+  <div class="foot"><span>Executive OS</span><span></span></div>
+</section>
+
+<!-- 02 Academy -->
+<section class="slide section" data-title="Section: Academy learner screens">
+  <p class="big">02 · ACADEMY · LEARNER SCREENS</p>
+  <h1>The learner side, built to Abder's PRD</h1>
+  <p class="lede">Nine screens, each checked against the requirements (LE-1.1 to LE-9.4), in light and dark, on desktop and on a phone.</p>
+</section>
+
+<section class="slide" data-title="Overview">
+  <p class="eyebrow">Academy · 1 of 9</p>
+  <h2>Overview: where you are, and what's next</h2>
+  <p class="where">Where: <b>academy.madeea.io → Overview</b></p>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/overview.png" alt="Learner Overview with Continue card, stats and learning paths" loading="lazy"></figure>
+    <div class="panel"><h3>What's on it</h3>
+      <ul class="dots">
+        <li>Greeting, <b>% overall</b> and <b>day streak</b>.</li>
+        <li>The academy's <b>welcome message</b>, set by an admin.</li>
+        <li><b>Continue</b>: the exact next step. It says <b>Start</b> for a new learner and <b>Resume</b> after that.</li>
+        <li>Counts for courses, lessons, checks and assessments, and the <b>weekly goal</b>.</li>
+        <li>Learning paths (completed, in progress, not started), recent scores and recent activity.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>Rule:</b> the numbers here match the path pages exactly.</div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Learning path">
+  <p class="eyebrow">Academy · 2 of 9</p>
+  <h2>Learning path: a timeline</h2>
+  <p class="where">Where: sidebar → <b>Learning paths</b> → a path</p>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/path.png" alt="Learning path timeline with courses and the final assessment" loading="lazy"></figure>
+    <div class="panel"><h3>How it works</h3>
+      <ul class="dots">
+        <li>Courses <b>unlock in order</b>. Each shows <b>Start</b>, <b>Continue</b> or <b>Revisit</b>, or "Finish X first" when locked.</li>
+        <li><b>Rate course</b> after finishing it (1 to 5 stars and a comment).</li>
+        <li>The <b>Final Assessment</b> row shows questions, minutes, pass mark and attempts left.</li>
+        <li><b>What learners say</b>: ratings from colleagues (first names only).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Lesson player">
+  <p class="eyebrow">Academy · 3 of 9</p>
+  <h2>Lessons in focus mode</h2>
+  <p class="where">Where: a path → <b>Start</b> or <b>Continue</b></p>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/lesson.png" alt="Lesson player with header, progress and lesson card" loading="lazy"></figure>
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>Read the lesson, then click <b>Next lesson</b>. Progress saves straight away.</li>
+        <li>Open <b>Contents</b> (top right) to see every lesson and check, with ticks.</li>
+        <li><b>Exit</b> takes you back to the path.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Locked courses">
+  <p class="eyebrow">Academy · rule</p>
+  <h2>A locked course can't be opened by link</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/locked-course.png" alt="Locked course screen pointing to the course to finish first" loading="lazy"></figure>
+    <div class="panel"><h3>What happens</h3>
+      <ul class="dots">
+        <li>Typing or sharing the address of a later course shows <b>"still locked"</b>, with a button to the course to finish first.</li>
+        <li>The database also refuses to save progress in a locked module, so it can't be skipped another way.</li>
+        <li>Admins and trainers can still open everything to check content.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Flashcards and the check">
+  <p class="eyebrow">Academy · 4 and 5 of 9</p>
+  <h2>Flashcards and the knowledge check</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/flashcards.png" alt="Flashcards in dark mode" loading="lazy"></figure>
+    <div class="panel"><h3>How they work</h3>
+      <ul class="dots">
+        <li><b>Flashcards</b> are practice only. Tap or press space to flip, arrow keys to move, <b>Shuffle</b> to mix.</li>
+        <li><b>Knowledge check</b>: "Answer all N questions". Submit stays off until every question is answered.</li>
+        <li>The pass mark comes from <b>Studio → Settings → Learners</b> (70% by default). Your best score counts, and you can retake.</li>
+        <li>Passing the check finishes the module and opens the next one.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Final assessment">
+  <p class="eyebrow">Academy · 6 of 9</p>
+  <h2>The final assessment</h2>
+  <p class="where">Where: a path → <b>Final Assessment</b></p>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/assessment-passed.png" alt="Final assessment, passed, with View certificate and Review the answers" loading="lazy"></figure>
+    <div class="panel"><h3>The rules</h3>
+      <ul class="dots">
+        <li>Opens only when <b>every course in the path is complete</b>.</li>
+        <li>Answers are <b>saved as you go</b>. A refresh or a dropped connection resumes the same attempt, and the timer keeps running.</li>
+        <li>When time runs out, the saved answers are <b>submitted automatically</b>.</li>
+        <li>After a pass: <b>View certificate</b> and <b>Review the answers</b> with explanations.</li>
+        <li>No attempts left: "Contact your academy admin".</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Certificates">
+  <p class="eyebrow">Academy · 7 and 8 of 9</p>
+  <h2>Certificates</h2>
+  <p class="where">Where: sidebar → <b>Certificates</b></p>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/certificate.png" alt="New certificate design with verification ID" loading="lazy"></figure>
+    <div class="panel"><h3>What's new</h3>
+      <ul class="dots">
+        <li>The new design: name, path, <b>courses completed</b>, final score, date and signer.</li>
+        <li><b>Copy verification link</b>, <b>Verify</b> and <b>Download PDF</b> (A4 landscape).</li>
+        <li><b>See a sample certificate</b> before earning one.</li>
+        <li>Issued automatically, and <b>only one per path</b>. A better score later updates it.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Profile and settings">
+  <p class="eyebrow">Academy · 9 of 9</p>
+  <h2>Profile and settings</h2>
+  <p class="where">Where: sidebar → <b>Profile</b></p>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/profile.png" alt="Profile page with About you, weekly goal and appearance" loading="lazy"></figure>
+    <div class="panel"><h3>What you can change</h3>
+      <ul class="dots">
+        <li><b>Full name</b> (shown on certificates) and <b>About me</b>.</li>
+        <li><b>Job title and department</b> come from Executive OS and are changed there.</li>
+        <li><b>Weekly goal</b> (lessons per week), with this week's progress.</li>
+        <li><b>Appearance</b>: System, Light or Dark. Saved to your account, so it follows you to every device.</li>
+        <li><b>Change password</b>: asks for the current one first; locks for 15 minutes after 5 wrong tries.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="On a phone">
+  <p class="eyebrow">Academy · phones</p>
+  <h2>Works on a phone</h2>
+  <div class="cols">
+    <figure style="max-width:300px"><img src="img/2026-12-02/overview-phone.png" alt="Overview on a phone with the bottom bar" loading="lazy"></figure>
+    <div class="panel"><h3>What changed</h3>
+      <ul class="dots">
+        <li>A <b>bottom bar</b>: Home, Path, Certs (with a count) and Profile.</li>
+        <li>Every screen checked at 390 px wide, in light and dark, with no sideways scrolling.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Academy</span><span></span></div>
+</section>
+
+<section class="slide" data-title="For admins: Studio settings">
+  <p class="eyebrow">Academy · Studio</p>
+  <h2>For admins: one new settings section</h2>
+  <p class="where">Where: <b>Studio → Settings → Learners</b></p>
+  <table class="wrap">
+    <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Welcome message</td><td>Shown at the top of every learner's Overview (up to 500 characters).</td></tr>
+      <tr><td>Knowledge check pass mark</td><td>One pass mark for every module check (default 70%). This replaces the separate pass mark on each module.</td></tr>
+      <tr><td>Course reviews</td><td>Turn learner ratings and "What learners say" on or off.</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>Also:</b> admins see every published path under their own learning; trainers see only the paths they're assigned.</div>
+  <div class="foot"><span>Studio</span><span></span></div>
+</section>
+
+<section class="slide" data-title="How it was checked">
+  <p class="eyebrow">Quality</p>
+  <h2>How it was checked</h2>
+  <div class="grid">
+    <div class="tile"><span class="n">DATABASE</span><b>41 of 41 tests passed</b><span>Unlock order, check answers, timer and auto-submit, one certificate, password lock.</span></div>
+    <div class="tile"><span class="n">SCREENS</span><b>9 screens × 4 views</b><span>Desktop and phone, light and dark, with three sample learners. No errors.</span></div>
+    <div class="tile"><span class="n">LIVE</span><b>Both sites updated</b><span>Database changes run first; new code confirmed on hub.madeea.io and academy.madeea.io.</span></div>
+  </div>
+  <div class="tip"><b>Old links still work:</b> certificate and exam links sent before today open the new pages.</div>
+  <div class="foot"><span>Quality</span><span></span></div>
+</section>
+
+<section class="slide" data-title="What comes next">
+  <p class="eyebrow">Next</p>
+  <h2>What comes next</h2>
+  <table class="wrap">
+    <thead><tr><th>Item</th><th>Who / when</th></tr></thead>
+    <tbody>
+      <tr><td>Try the new screens as a learner and an admin</td><td>The team</td></tr>
+      <tr><td>Set the welcome message and confirm the 70% pass mark</td><td>An Academy admin, in Studio → Settings</td></tr>
+      <tr><td>Delegation Coach review</td><td>Friday 4 December call</td></tr>
+      <tr><td>Google demo video and the madeeas.com approval</td><td>Friday 4 December</td></tr>
+      <tr><td>Abder's page designs, quiz attempt policy, KPI reports, Phase 2 timeline</td><td>Waiting on the client</td></tr>
+      <tr><td>Self sign-up with admin approval (raised on the call)</td><td>To discuss: the Academy is invite-only today</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Next</span><span></span></div>
+</section>
+</main>
+
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var n = slides.length, i = 0;
+  var count = document.getElementById("count"), bar = document.getElementById("progress");
+  var ov = document.getElementById("overview"), list = document.getElementById("list");
+
+  slides.forEach(function (s, k) {
+    var f = s.querySelector(".foot > span:last-child");
+    if (f) f.textContent = (k + 1) + " / " + n;
+    var b = document.createElement("button");
+    b.innerHTML = "<small>" + (k + 1) + "</small>" + (s.getAttribute("data-title") || "Slide");
+    b.addEventListener("click", function () { show(k); ov.classList.remove("open"); });
+    list.appendChild(b);
+  });
+
+  function show(k) {
+    i = Math.max(0, Math.min(n - 1, k));
+    slides.forEach(function (s, j) { s.classList.toggle("on", j === i); });
+    count.textContent = (i + 1) + " / " + n;
+    bar.style.width = ((i + 1) / n * 100) + "%";
+    if (history.replaceState) history.replaceState(null, "", "#" + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+  document.getElementById("all").addEventListener("click", function () { ov.classList.toggle("open"); });
+  document.getElementById("theme").addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(n - 1);
+    else if (e.key === "Escape") ov.classList.remove("open");
+    else if (e.key === "g" || e.key === "G") ov.classList.toggle("open");
+  });
+  var start = parseInt((location.hash || "").slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
