@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MadeEA Academy Phase 2: the learner experience</title>
+<meta name="description" content="Phase 2 of the MadeEA Academy: the nine learner screens from Abder's Learner PRD (requirements 2 of 3), checked requirement by requirement, with the rules, quality checks, acceptance criteria and open questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f6f7; --surface: #ffffff; --surface-2: #f1f1f3; --text: #1c1c1e; --muted: #5f5f66; --faint: #74747a;
+    --line: #e5e5e9; --accent: #d2562b; --accent-ink: #b8471f; --accent-soft: #fbece5; --good: #16804b; --good-soft: #e6f4ec;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+      --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+    --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-ink); }
+
+  /* ── deck chrome ── */
+  .bar { position: fixed; inset: 0 0 auto 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
+  .brand { font-weight: 800; letter-spacing: .02em; }
+  .brand b { color: var(--accent); }
+  .bar .spacer { flex: 1; }
+  .bar .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+  .btn { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px;
+    height: 34px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .progress { position: fixed; top: 56px; left: 0; height: 3px; background: var(--accent); width: 0; transition: width .25s; z-index: 10; }
+
+  .deck { padding: 80px 20px 40px; }
+  .slide { max-width: 1080px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 44px 52px; min-height: calc(100vh - 140px); display: flex; flex-direction: column; }
+  .js .slide { display: none; }
+  .js .slide.on { display: flex; animation: in .25s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; }
+  h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 64ch; }
+  h2 + .cols, h2 + table, h2 + .grid { margin-top: 18px; }
+  .where { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); background: var(--surface-2);
+    border-radius: 999px; padding: 4px 12px; margin: 0 0 22px; width: fit-content; }
+  .where b { color: var(--text); font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+  .panel { background: var(--surface-2); border-radius: 14px; padding: 20px 22px; }
+  .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin: 0 0 12px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  ul.dots { margin: 0; padding: 0 0 0 18px; }
+  ul.dots li { margin-bottom: 8px; }
+  ul.dots li::marker { color: var(--accent); }
+  .tip { margin-top: 18px; background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .tip b { color: var(--accent-ink); }
+  .ok { background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tile { background: var(--surface-2); border-radius: 14px; padding: 18px; }
+  .tile b { display: block; margin-bottom: 4px; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .tile .n { color: var(--accent-ink); font-weight: 800; font-size: 13px; letter-spacing: .08em; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; width: 50%; }
+  table.tight td { padding: 6px 10px; font-size: 14px; }
+  .foot { margin-top: auto; padding-top: 22px; color: var(--faint); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; }
+  .section { justify-content: center; }
+  .section .big { font-size: 15px; font-weight: 800; color: var(--accent-ink); letter-spacing: .14em; }
+  .kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: 13px; background: var(--surface); }
+
+  /* ── overview ── */
+  .overview { position: fixed; inset: 56px 0 0 0; background: var(--bg); overflow: auto; padding: 24px 20px; display: none; z-index: 9; }
+  .overview.open { display: block; }
+  .overview .list { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .overview button { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .overview button:hover { border-color: var(--accent); }
+  .overview button small { display: block; color: var(--faint); font-size: 12px; }
+
+  /* ── phone: no deck, one long page ── */
+  @media (max-width: 860px) {
+    .js .slide { display: flex; animation: none; }
+    .slide { padding: 26px 18px; min-height: 0; margin-bottom: 14px; border-radius: 14px; }
+    .cols, .grid { grid-template-columns: 1fr; }
+    .bar .nav, .bar .count, .progress { display: none; }
+    .lede { font-size: 17px; }
+    td:first-child { white-space: normal; }
+  }
+  @media print {
+    .bar, .progress, .overview { display: none !important; }
+    .deck { padding: 0; }
+    .js .slide, .slide { display: flex !important; break-after: page; min-height: 0; box-shadow: none; }
+  }
+  figure { margin: 0; } figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
+  table.req td:first-child { color: var(--accent-ink); font-size: 12px; letter-spacing: .04em; }
+  table.req td:last-child { white-space: nowrap; text-align: right; }
+  .cols > table.req { align-self: start; }
+  @media (max-width: 860px) { table.req td:last-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="brand">MADE<b>/</b>EA Academy · Phase 2</span>
+  <span class="spacer"></span>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button class="btn nav" id="prev" aria-label="Previous slide">‹ Back</button>
+  <button class="btn nav" id="next" aria-label="Next slide">Next ›</button>
+  <button class="btn" id="all">All slides</button>
+  <button class="btn" id="theme" aria-label="Switch light or dark">◐</button>
+</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview" role="dialog" aria-label="All slides"><div class="list" id="list"></div></div>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-title="Title">
+  <p class="eyebrow">MadeEA Academy · Phase 2 · December 2026</p>
+  <h1>Phase 2: the learner experience</h1>
+  <p class="lede">Abder's <b>Learner PRD</b> (requirements 2 of 3), built and live on academy.madeea.io. This deck goes through the nine learner screens, the rules behind them, how each part was checked, and the decisions still open.</p>
+  <div class="grid">
+    <div class="tile"><span class="n">SCREENS</span><b>9 of 9 live</b><span>Overview, learning path, lesson, flashcards, knowledge check, final assessment, certificates, certificate, profile.</span></div>
+    <div class="tile"><span class="n">REQUIREMENTS</span><b>46 of 46 built</b><span>Every requirement from LE-1.1 to LE-9.4, the Must items and the Should items.</span></div>
+    <div class="tile"><span class="n">ACCEPTANCE</span><b>7 of 7 met</b><span>Every acceptance criterion in the PRD, checked on a copy of the database and on screen.</span></div>
+  </div>
+  <div class="tip"><b>About the screenshots:</b> they show sample learners (Lina, Sara, Nora), not real people's progress.</div>
+  <div class="foot"><span>Use <span class="kbd">←</span> <span class="kbd">→</span> or the buttons to move. "All slides" jumps anywhere.</span><span></span></div>
+</section>
+
+<section class="slide" data-title="What Phase 2 covers">
+  <p class="eyebrow">Phase 2 · scope</p>
+  <h2>What Phase 2 covers</h2>
+  <p class="lede">A learner signs in and sees every path they can take and how far they have got. Courses open in focus mode, modules unlock in order, a timed final assessment ends each path, and passing it issues a certificate that anyone can verify.</p>
+  <div class="cols">
+    <div class="panel"><h3>The four goals</h3>
+      <ul class="dots">
+        <li><b>Learners always know what to do next.</b> The Overview opens with "continue where you left off".</li>
+        <li><b>Focus while learning.</b> The player hides everything except the course.</li>
+        <li><b>Learning is proven, not clicked through.</b> Checks and the final assessment are graded on the server.</li>
+        <li><b>Completion is recognised.</b> A designed certificate, a PDF and a public verification link.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>Not in this phase</h3>
+      <ul class="dots">
+        <li>Offline learning or a phone app. The website works on phones.</li>
+        <li>Discussion forums or chat between learners.</li>
+        <li>Learners choosing paths they aren't enrolled in, apart from paths open to everyone.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Scope</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Coverage at a glance">
+  <p class="eyebrow">Phase 2 · coverage</p>
+  <h2>Abder's Learner PRD: 46 of 46</h2>
+  <table class="wrap tight">
+    <thead><tr><th>Part of the PRD</th><th>Items</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Screen 1 · Overview (LE-1)</td><td>7</td><td><span class="ok">7 of 7</span></td></tr>
+      <tr><td>Screen 2 · Learning path (LE-2)</td><td>6</td><td><span class="ok">6 of 6</span></td></tr>
+      <tr><td>Screen 3 · Lesson (LE-3)</td><td>6</td><td><span class="ok">6 of 6</span></td></tr>
+      <tr><td>Screen 4 · Flashcards (LE-4)</td><td>3</td><td><span class="ok">3 of 3</span></td></tr>
+      <tr><td>Screen 5 · Knowledge check (LE-5)</td><td>6</td><td><span class="ok">6 of 6</span></td></tr>
+      <tr><td>Screen 6 · Final assessment (LE-6)</td><td>7</td><td><span class="ok">7 of 7</span></td></tr>
+      <tr><td>Screens 7 and 8 · Certificates and Certificate (LE-7, LE-8)</td><td>7</td><td><span class="ok">7 of 7</span></td></tr>
+      <tr><td>Screen 9 · Profile (LE-9)</td><td>4</td><td><span class="ok">4 of 4</span></td></tr>
+      <tr><td>Business rules · quality requirements · acceptance criteria</td><td>10 · 4 · 7</td><td><span class="ok">All met</span></td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>One change from the wording:</b> job title and department come from Executive OS instead of the profile form. The PRD raised this as an open question for single sign-on; see slide 21.</div>
+  <div class="foot"><span>Coverage</span><span></span></div>
+</section>
+
+<!-- 01 Screens -->
+<section class="slide section" data-title="Section: The nine screens">
+  <p class="big">01 · THE NINE SCREENS</p>
+  <h1>Each screen against its requirements</h1>
+  <p class="lede">For each screen: a picture of the live build and every requirement from the PRD, with how it works today.</p>
+</section>
+
+<section class="slide" data-title="Overview">
+  <p class="eyebrow">Screen 1 of 9 · academy.madeea.io</p>
+  <h2>Overview</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/overview.png" alt="Learner Overview with the Continue card, counts and learning paths" loading="lazy"></figure>
+    <table class="tight req">
+      <tbody>
+        <tr><td>LE-1.1</td><td>Paths completed, in progress and not started</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-1.2</td><td>Continue card opens the exact next lesson, check or assessment</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-1.3</td><td>Streak: days in a row with any lesson, check or assessment</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-1.4</td><td>Weekly goal from Profile (default 5 lessons)</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-1.5</td><td>Recent scores and recent activity</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-1.6</td><td>Welcome message from Studio Settings</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-1.7</td><td>Sidebar of learning paths with progress</td><td><span class="ok">Built</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip"><b>The welcome message is set:</b> it was written and saved in Studio → Settings → Learners on 3 December.</div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Learning path">
+  <p class="eyebrow">Screen 2 of 9 · /paths/[id]</p>
+  <h2>Learning path</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/path.png" alt="Learning path timeline with courses, the final assessment and reviews" loading="lazy"></figure>
+    <table class="tight req">
+      <tbody>
+        <tr><td>LE-2.1</td><td>Courses in the admin's order, each with progress and status</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-2.2</td><td>A course unlocks when the one before it is complete</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-2.3</td><td>Path progress counts each course, plus the final assessment</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-2.4</td><td>Final assessment locked until every course is complete</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-2.5</td><td>Shows pass mark, time limit and attempts left</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-2.6</td><td>Only paths the learner is enrolled in, or open to everyone</td><td><span class="ok">Built</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip"><b>Also on this page:</b> "Rate course" after finishing a course, and "What learners say" with colleagues' ratings (first names only).</div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Lesson">
+  <p class="eyebrow">Screen 3 of 9 · /learn/[path]/[course]</p>
+  <h2>Lesson, in focus mode</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/lesson.png" alt="Lesson player with Exit, Contents and the lesson card" loading="lazy"></figure>
+    <table class="tight req">
+      <tbody>
+        <tr><td>LE-3.1</td><td>Lesson text with headings, lists and images, written in simple Markdown</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-3.2</td><td>Contents drawer with ticks for what is done</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-3.3</td><td>Finishing a lesson saves on the server and moves on</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-3.4</td><td>A module unlocks only when the one before it is done</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-3.5</td><td>A clear Exit back to the path</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-3.6</td><td>Finishing a course asks for a rating, when reviews are on</td><td><span class="ok">Built</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Locked content">
+  <p class="eyebrow">Screen 3 · rule</p>
+  <h2>Locked content can't be opened by link</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/locked-course.png" alt="Locked course screen pointing to the course to finish first" loading="lazy"></figure>
+    <div class="panel"><h3>What happens</h3>
+      <ul class="dots">
+        <li>Typing or sharing the address of a later course shows <b>"still locked"</b>, with a button to the course to finish first.</li>
+        <li>The database refuses to save progress in a locked module, so it can't be skipped another way.</li>
+        <li>Admins and trainers can still open everything to check the content.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Flashcards">
+  <p class="eyebrow">Screen 4 of 9 · Flashcards</p>
+  <h2>Flashcards</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/flashcards.png" alt="Flashcards in dark mode with the card count and Shuffle" loading="lazy"></figure>
+    <table class="tight req">
+      <tbody>
+        <tr><td>LE-4.1</td><td>One card at a time; tap or click to flip</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-4.2</td><td>Next and previous, with a count such as 3 of 8</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-4.3</td><td>Practice only; they don't block progress</td><td><span class="ok">Built</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip"><b>Extra:</b> Shuffle, and the keyboard works too: space flips the card and the arrow keys move between cards.</div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Knowledge check">
+  <p class="eyebrow">Screen 5 of 9 · Knowledge check</p>
+  <h2>Knowledge check</h2>
+  <div class="cols">
+    <figure style="max-width:320px"><img src="img/2026-12-02/check-phone.png" alt="Knowledge check on a phone" loading="lazy"></figure>
+    <table class="tight req">
+      <tbody>
+        <tr><td>LE-5.1</td><td>Every question must be answered before submitting</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-5.2</td><td>Graded on the server; right answers never sent before submitting</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-5.3</td><td>Pass mark from Studio Settings (set to 70%)</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-5.4</td><td>After submitting: score, right answers and an explanation for each</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-5.5</td><td>Retakes allowed; best score kept; a pass is never lost</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-5.6</td><td>Passing completes the module and unlocks the next</td><td><span class="ok">Built</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Final assessment">
+  <p class="eyebrow">Screen 6 of 9 · /assessment/[path]</p>
+  <h2>Final assessment</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/assessment-passed.png" alt="Final assessment passed, with View certificate and Review the answers" loading="lazy"></figure>
+    <table class="tight req">
+      <tbody>
+        <tr><td>LE-6.1</td><td>Opens only when every course in the path is complete</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-6.2</td><td>Timer per path (default 20 min), kept on the server; submits itself at zero</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-6.3</td><td>Attempts per path (default 3); leaving and coming back resumes the attempt</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-6.4</td><td>Pass mark per path (default 70%)</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-6.5</td><td>Right answers and explanations only after a pass</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-6.6</td><td>A pass completes the path and issues the certificate at once</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-6.7</td><td>Out of attempts: "Contact your academy admin"</td><td><span class="ok">Built</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip"><b>Answers are saved as you go.</b> A refresh or a dropped connection doesn't lose them. There is a 15-second grace period after the timer for a slow connection.</div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Certificates and Certificate">
+  <p class="eyebrow">Screens 7 and 8 of 9 · /certificates</p>
+  <h2>Certificates</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/certificate.png" alt="Certificate with the learner's name, path, courses, score and verification ID" loading="lazy"></figure>
+    <table class="tight req">
+      <tbody>
+        <tr><td>LE-7.1</td><td>A card per certificate with path, date and score</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-7.2</td><td>Opens the certificate, with download and verification links</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-7.3</td><td>Empty state explaining how to earn the first one, with a sample certificate</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-8.1</td><td>Name, path, date, final score, signer from Settings, verification ID</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-8.2</td><td>Download as PDF</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-8.3</td><td>Copy or share the public verification link</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-8.4</td><td>One certificate per learner per path, with the best score</td><td><span class="ok">Built</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip"><b>Also on the certificate:</b> the list of courses completed in the path. Verification links use <b>academy.madeea.io/verify/…</b>.</div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Profile">
+  <p class="eyebrow">Screen 9 of 9 · /profile</p>
+  <h2>Profile and settings</h2>
+  <div class="cols">
+    <figure><img src="img/2026-12-02/profile.png" alt="Profile with About you, weekly goal and appearance" loading="lazy"></figure>
+    <table class="tight req">
+      <tbody>
+        <tr><td>LE-9.1</td><td>Name, short bio and weekly goal. Job title and department come from Executive OS</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-9.2</td><td>Light, dark or system theme, saved to the account</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-9.3</td><td>Change password, which needs the current password</td><td><span class="ok">Built</span></td></tr>
+        <tr><td>LE-9.4</td><td>See the reviews they have left on courses</td><td><span class="ok">Built</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip"><b>Safety:</b> after 5 wrong current passwords, password changes lock for 15 minutes.</div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<section class="slide" data-title="On a phone">
+  <p class="eyebrow">All screens · phones</p>
+  <h2>Works on a phone</h2>
+  <div class="cols">
+    <figure style="max-width:300px"><img src="img/2026-12-02/overview-phone.png" alt="Overview on a phone with the bottom bar" loading="lazy"></figure>
+    <div class="panel"><h3>As in the phone designs</h3>
+      <ul class="dots">
+        <li>A <b>bottom bar</b> with Home, Path, Certs (showing a count) and Profile.</li>
+        <li>Every screen checked at <b>390 px wide</b>, in light and dark, with no sideways scrolling.</li>
+        <li>The player, the check and the final assessment all work one-handed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Screens</span><span></span></div>
+</section>
+
+<!-- 02 Rules and quality -->
+<section class="slide section" data-title="Section: Rules and quality">
+  <p class="big">02 · RULES AND QUALITY</p>
+  <h1>The rules are enforced by the database</h1>
+  <p class="lede">A learner can't unlock content, see answers or stop the timer by changing the page. Every rule below is enforced by the database, not just by the screens.</p>
+</section>
+
+<section class="slide" data-title="Business rules">
+  <p class="eyebrow">PRD section 07</p>
+  <h2>Business rules: 10 of 10</h2>
+  <table class="wrap tight">
+    <thead><tr><th>Rule</th><th>How it works in the build</th></tr></thead>
+    <tbody>
+      <tr><td>Visibility</td><td>Learners see paths they're enrolled in and paths open to everyone. Admins see every published path.</td></tr>
+      <tr><td>Module done</td><td>Its check is passed, or all its lessons are finished if it has no check.</td></tr>
+      <tr><td>Unlocking</td><td>Modules unlock in order within a course, and courses in order within a path.</td></tr>
+      <tr><td>Course progress</td><td>Lessons done plus checks passed, out of all lessons and checks.</td></tr>
+      <tr><td>Path progress</td><td>The average of course progress, with the final assessment as one more item (0 or 100).</td></tr>
+      <tr><td>Knowledge check</td><td>Pass mark from Settings (70%), unlimited retakes, best score kept.</td></tr>
+      <tr><td>Final assessment</td><td>Pass mark, time limit and attempts set per path (defaults 70%, 20 min, 3), with 15 seconds' grace.</td></tr>
+      <tr><td>Certificate</td><td>Issued automatically when every course is done and the assessment, if any, is passed.</td></tr>
+      <tr><td>Streak</td><td>Days in a row with at least one lesson, check or assessment.</td></tr>
+      <tr><td>Reviews</td><td>One rating (1 to 5 stars) and an optional comment per learner per course.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Rules</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Quality requirements">
+  <p class="eyebrow">PRD section 08</p>
+  <h2>Quality requirements: 4 of 4</h2>
+  <table class="wrap">
+    <thead><tr><th>Area</th><th>How it is met</th></tr></thead>
+    <tbody>
+      <tr><td>Integrity</td><td>Grading, unlocking and timing all run on the server. The right answers never reach the browser before submitting.</td></tr>
+      <tr><td>Performance</td><td>Moving between lessons is instant, and progress saves in the background.</td></tr>
+      <tr><td>Accessibility</td><td>Keyboard use throughout the player, a readable line length, and status shown in words as well as colour.</td></tr>
+      <tr><td>Theme and devices</td><td>Light, dark and system themes. The player, checks and assessment work at 390 px wide.</td></tr>
+    </tbody>
+  </table>
+  <div class="grid" style="margin-top:18px">
+    <div class="tile"><span class="n">DATABASE</span><b>41 of 41 tests passed</b><span>Unlock order, answers, timer and auto-submit, one certificate, password lock.</span></div>
+    <div class="tile"><span class="n">SCREENS</span><b>9 screens × 4 views</b><span>Desktop and phone, light and dark, with three sample learners.</span></div>
+    <div class="tile"><span class="n">LIVE</span><b>Released 2 December</b><span>With fixes after a review of the live screens on 3 December.</span></div>
+  </div>
+  <div class="foot"><span>Quality</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Acceptance criteria">
+  <p class="eyebrow">PRD section 13</p>
+  <h2>Acceptance criteria: 7 of 7</h2>
+  <table class="wrap tight">
+    <thead><tr><th>Criterion</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Overview counts match the path pages for the same learner</td><td><span class="ok">Met</span> both use the same calculation</td></tr>
+      <tr><td>A locked module or course can't be opened, even by typing its address</td><td><span class="ok">Met</span> screen and database both refuse</td></tr>
+      <tr><td>A check can't be submitted with a question unanswered, and shows answers only after submitting</td><td><span class="ok">Met</span></td></tr>
+      <tr><td>The assessment timer survives a refresh and submits automatically at zero</td><td><span class="ok">Met</span></td></tr>
+      <tr><td>Passing issues exactly one certificate, which downloads as a PDF and verifies publicly</td><td><span class="ok">Met</span></td></tr>
+      <tr><td>The theme chosen in Profile follows the account to every device</td><td><span class="ok">Met</span></td></tr>
+      <tr><td>All nine screens pass in light mode, dark mode and at 390 px wide</td><td><span class="ok">Met</span></td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Acceptance</span><span></span></div>
+</section>
+
+<section class="slide" data-title="User stories">
+  <p class="eyebrow">PRD section 04</p>
+  <h2>The seven user stories, and where they are answered</h2>
+  <table class="wrap tight">
+    <thead><tr><th>As a learner I want to…</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>see how many paths I've completed, started and not started</td><td>Overview → Learning paths</td></tr>
+      <tr><td>pick up exactly where I stopped</td><td>Overview → Continue (Start, or Resume)</td></tr>
+      <tr><td>study without menus or notifications</td><td>Lesson player in focus mode</td></tr>
+      <tr><td>revise with flashcards and test myself with a check</td><td>Each module: Flashcards, then Knowledge check</td></tr>
+      <tr><td>take a timed final assessment</td><td>Path → Final Assessment</td></tr>
+      <tr><td>download and share my certificate</td><td>Certificates → Download PDF, Copy verification link</td></tr>
+      <tr><td>rate a course when I finish it</td><td>Prompt at the end of a course, or Path → Rate course</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>User stories</span><span></span></div>
+</section>
+
+<!-- 03 Decisions -->
+<section class="slide section" data-title="Section: Decisions">
+  <p class="big">03 · DECISIONS</p>
+  <h1>What was decided, and what's still open</h1>
+  <p class="lede">The choices made while building, the PRD's open questions, and the targets that are still to be set.</p>
+</section>
+
+<section class="slide" data-title="Decisions made while building">
+  <p class="eyebrow">Decisions</p>
+  <h2>Decisions made while building</h2>
+  <table class="wrap">
+    <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Job title and department come from Executive OS, and are changed there</td><td>Answers the PRD's open question on single sign-on: one source of truth, no double entry. Name and bio stay editable in Profile.</td></tr>
+      <tr><td>One pass mark for every knowledge check, set in Studio → Settings → Learners</td><td>As the PRD asks (LE-5.3). It replaces the separate pass mark on each module.</td></tr>
+      <tr><td>Admins see every published path in their own learning; trainers see only their assigned paths</td><td>Lets admins review the learner experience, as in the PRD's "Admin as learner".</td></tr>
+      <tr><td>Course reviews can be switched on or off in Studio Settings</td><td>LE-3.6 says "when reviews are switched on".</td></tr>
+      <tr><td>Certificate and exam links sent earlier still work</td><td>Nobody's old link breaks.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Decisions</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Open questions">
+  <p class="eyebrow">PRD sections 10 to 12</p>
+  <h2>Open questions for you</h2>
+  <div class="cols">
+    <div class="panel"><h3>From the PRD</h3>
+      <ol class="steps">
+        <li>Should admins be able to <b>grant an extra assessment attempt</b> from Studio? Today a learner who runs out has to ask an admin, and there is no button for it yet.</li>
+        <li>Should a learner be able to <b>skip a course</b> by passing its checks first (a "test out")?</li>
+        <li>Do we want <b>email reminders</b> when a learner's streak is about to end?</li>
+        <li>Should certificates <b>expire</b> for compliance training, with a renewal path?</li>
+      </ol>
+    </div>
+    <div class="panel"><h3>Targets to set</h3>
+      <ul class="dots">
+        <li>Path completion rate</li>
+        <li>Days from enrollment to certificate</li>
+        <li>First-try pass rate</li>
+        <li>Weekly active learners</li>
+        <li>Average course rating</li>
+      </ul>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:14px">The data for all five is already recorded. Only the targets are needed.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Decisions</span><span></span></div>
+</section>
+
+<section class="slide" data-title="What comes next">
+  <p class="eyebrow">Next</p>
+  <h2>What comes next</h2>
+  <table class="wrap">
+    <thead><tr><th>Item</th><th>Who / when</th></tr></thead>
+    <tbody>
+      <tr><td>Try the learner screens as a learner and as an admin</td><td>The team, on academy.madeea.io</td></tr>
+      <tr><td>Answers to the four open questions and the five targets</td><td>You</td></tr>
+      <tr><td>Self sign-up with admin approval, or invite-only; Partners and job titles; quiz attempt policy</td><td>Sent to you on 3 December, waiting for your answers</td></tr>
+      <tr><td>Requirements 3 of 3</td><td>Next, once the PRD is ready</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>Phase 2 is complete.</b> All nine learner screens are live, and every requirement and acceptance criterion in the Learner PRD is met.</div>
+  <div class="foot"><span>Next</span><span></span></div>
+</section>
+</main>
+
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var n = slides.length, i = 0;
+  var count = document.getElementById("count"), bar = document.getElementById("progress");
+  var ov = document.getElementById("overview"), list = document.getElementById("list");
+
+  slides.forEach(function (s, k) {
+    var f = s.querySelector(".foot > span:last-child");
+    if (f) f.textContent = (k + 1) + " / " + n;
+    var b = document.createElement("button");
+    b.innerHTML = "<small>" + (k + 1) + "</small>" + (s.getAttribute("data-title") || "Slide");
+    b.addEventListener("click", function () { show(k); ov.classList.remove("open"); });
+    list.appendChild(b);
+  });
+
+  function show(k) {
+    i = Math.max(0, Math.min(n - 1, k));
+    slides.forEach(function (s, j) { s.classList.toggle("on", j === i); });
+    count.textContent = (i + 1) + " / " + n;
+    bar.style.width = ((i + 1) / n * 100) + "%";
+    if (history.replaceState) history.replaceState(null, "", "#" + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+  document.getElementById("all").addEventListener("click", function () { ov.classList.toggle("open"); });
+  document.getElementById("theme").addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(n - 1);
+    else if (e.key === "Escape") ov.classList.remove("open");
+    else if (e.key === "g" || e.key === "G") ov.classList.toggle("open");
+  });
+  var start = parseInt((location.hash || "").slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
