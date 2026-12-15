@@ -116,6 +116,7 @@
   figure { margin: 0; } figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
   .where { max-width: 100%; flex-wrap: wrap; }
   @media (max-width: 640px) { .where { display: block; } }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 460px; } .phones img { border-radius: 18px; }
 </style>
 </head>
 <body>
@@ -134,9 +135,9 @@
 <main class="deck" id="deck">
 
 <section class="slide" data-title="Title">
-  <p class="eyebrow">MadeEA Academy · Studio walkthrough · 14 December 2026</p>
+  <p class="eyebrow">MadeEA Academy · Studio walkthrough · updated 15 December 2026</p>
   <h1>The Academy Studio: every feature, and how to use it</h1>
-  <p class="lede">Built from the client's <b>Studio PRD (PRD 3)</b> and the <b>Studio Screens</b> designs, and live on <b>academy.madeea.io</b>. Studio is where admins and trainers build courses, group them into learning paths, enroll people and follow their progress. This walkthrough goes screen by screen: what each one does, and the steps to use it.</p>
+  <p class="lede">Built from the client's <b>Studio PRD (PRD 3)</b> and the <b>Studio Screens</b> designs, and live on <b>academy.madeea.io</b>. Updated on 15 December so the screens match the client's Studio Screens designs. Studio is where admins and trainers build courses, group them into learning paths, enroll people and follow their progress. This walkthrough goes screen by screen: what each one does, and the steps to use it.</p>
   <div class="grid">
     <div class="tile"><span class="n">BUILD</span><b>Courses, with AI</b><span>Create a course from a topic or your own documents, edit it, then preview it as a learner.</span></div>
     <div class="tile"><span class="n">ASSIGN</span><b>Paths and enrollment</b><span>Group courses into a path, add a final assessment, and enroll people by email.</span></div>
@@ -167,6 +168,22 @@
     </tbody>
   </table>
   <div class="foot"><span>At a glance</span><span></span></div>
+</section>
+
+<section class="slide" data-title="What's new on 15 December">
+  <p class="eyebrow">Latest changes · 15 December</p>
+  <h2>What changed so the Studio matches the client's designs</h2>
+  <table class="wrap tight">
+    <colgroup><col style="width:15%"><col style="width:33%"><col style="width:52%"></colgroup><thead><tr><th>Where</th><th>Before</th><th>Now</th></tr></thead>
+    <tbody>
+      <tr><td><b>Settings</b></td><td>Connections and sign-on first, learner settings at the bottom, two Save buttons</td><td><b>Learner experience</b> first, then <b>Knowledge checks</b> beside <b>Certificates</b>, one <b>Save settings</b> bar, the certificate preview, then Connections and sign-on</td></tr>
+      <tr><td><b>Learners</b></td><td>An "Invite someone" button that opened a pop-up</td><td>An <b>Invite someone</b> card on the page: Email, Name, Role, <b>Send invitation</b>, and the link to copy straight underneath</td></tr>
+      <tr><td><b>Phones</b></td><td>A menu button that opened a side drawer</td><td><b>Tabs under the header</b> (Dashboard, Courses, Learning Paths…) that scroll sideways</td></tr>
+      <tr><td><b>Create with AI</b></td><td>The topic box stayed empty after uploading</td><td>The <b>Course topic fills in</b> from the document's title. You can still change it.</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>Also checked on the live site today:</b> building a course from a real PDF and a Word file, and changing the knowledge-check pass mark. Both worked (see "Tested and live").</div>
+  <div class="foot"><span>What's new</span><span></span></div>
 </section>
 
 <section class="slide" data-title="Getting into Studio">
@@ -242,11 +259,11 @@
   <h2>Create with AI: describe the course</h2>
   <p class="where">Where: <b>Create with AI</b> (orange button, sidebar or Dashboard)</p>
   <div class="cols">
-    <figure><img src="img/studio/3-create.png" alt="Create with AI form with document upload, topic, audience, level, modules and lessons" loading="lazy"></figure>
+    <figure><img src="img/studio/v2-create-upload.png" alt="Create with AI with a PDF uploaded and the course topic filled in from its title" loading="lazy"></figure>
     <div class="panel"><h3>How to use it</h3>
       <ol class="steps">
         <li><b>Optional:</b> upload up to <b>4 documents</b> (PDF, Word .docx, text, Markdown or CSV, up to 4 MB each). The AI builds the course from them.</li>
-        <li>Type the <b>Course topic</b>. If you uploaded documents, it can be filled in for you.</li>
+        <li>The <b>Course topic</b> fills in from the document's title (new). Change it if you like, or type one if you didn't upload anything.</li>
         <li>Set the <b>Audience</b>, <b>Level</b>, number of <b>Modules</b> (1 to 10) and <b>Lessons per module</b> (1 to 8).</li>
         <li>Add <b>Extra instructions</b> if you like: tone, company policies, things to avoid.</li>
         <li>Click <b>Generate course</b>. The outline takes a few seconds.</li>
@@ -434,10 +451,11 @@
   <h2>Learners: everyone's progress in one table</h2>
   <p class="where">Where: <b>Studio → Learners</b></p>
   <div class="cols">
-    <figure><img src="img/studio/8-learners.png" alt="Learners screen with numbers, learners not progressing and the people table" loading="lazy"></figure>
+    <figure><img src="img/studio/v2-learners.png" alt="Learners screen with numbers, learners not progressing and the Invite someone card" loading="lazy"></figure>
     <div class="panel"><h3>What's on it</h3>
       <ul class="dots">
         <li><b>Four numbers:</b> learners, active this week, certificates issued, average check score.</li>
+        <li><b>Learners not progressing</b> and the new <b>Invite someone</b> card sit above the table (next slide).</li>
         <li><b>The table:</b> each person's role, department, paths, average progress, lessons done, average check score, region and team, and when they were last active.</li>
         <li><b>Search</b> by name, email, department, region or team, and <b>filter</b> (for example Not progressing, Certified).</li>
         <li>Admins can change a person's <b>Role</b> and type their <b>Region</b> and <b>Team</b>.</li>
@@ -462,11 +480,32 @@
     </div>
     <div class="panel"><h3>Invite and remove</h3>
       <ul class="dots">
-        <li><b>Invite someone</b> (top right): email, optional name and role. The link works once and lasts 14 days.</li>
+        <li><b>Invite someone</b> card (new, on the page): type the <b>Email</b>, an optional <b>Name</b>, pick the <b>Role</b> (Learner, Trainer or Admin) and click <b>Send invitation</b>.</li>
+        <li>A green line confirms it was emailed, and the <b>invitation link</b> appears underneath with <b>Copy</b>, to send another way. It works once and lasts 14 days.</li>
         <li><b>Pending invitations</b> lists who hasn't accepted. <b>Resend</b> sends it again.</li>
         <li>The <b>remove</b> icon takes someone off every path and cancels their invitation. Their past progress and certificates are kept.</li>
         <li>To delete an account completely, use <b>Executive OS → Admin → Team</b>.</li>
       </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Follow up</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Invite someone">
+  <p class="eyebrow">Studio · Learners · new layout</p>
+  <h2>Invite someone, right on the Learners page</h2>
+  <p class="where">Where: <b>Studio → Learners → Invite someone</b> (admins)</p>
+  <div class="cols">
+    <figure><img src="img/studio/v2-invite-sent.png" alt="Invite someone card after sending: green confirmation and the invitation link with a Copy button" loading="lazy"></figure>
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>Type their <b>Email</b> and, if you like, their <b>Name</b>.</li>
+        <li>Pick the <b>Role</b>: <b>Learner</b> takes courses, <b>Trainer</b> builds courses and paths and sees progress, <b>Admin</b> can do everything including roles and settings.</li>
+        <li>Click <b>Send invitation</b>. They get "You're invited to MadeEA Academy".</li>
+        <li>The link shows underneath. Click <b>Copy</b> to send it by WhatsApp or another way.</li>
+        <li>They appear in the table with <b>Invite pending</b> until they accept.</li>
+      </ol>
+      <p style="font-size:14px;color:var(--muted);margin-top:10px">People who already use Executive OS don't need an invitation: they open the Academy from <b>Learn</b> in Executive OS.</p>
     </div>
   </div>
   <div class="foot"><span>Follow up</span><span></span></div>
@@ -509,17 +548,61 @@
   <div class="foot"><span>Follow up</span><span></span></div>
 </section>
 
-<section class="slide" data-title="Settings: Connections">
-  <p class="eyebrow">Studio · Settings</p>
-  <h2>Settings: Connections and the rest</h2>
+<section class="slide" data-title="Settings">
+  <p class="eyebrow">Studio · Settings · new layout</p>
+  <h2>Settings: what learners see, and the certificate</h2>
   <p class="where">Where: <b>Studio → Settings</b> (admins)</p>
   <div class="cols">
-    <figure><img src="img/studio/11-settings.png" alt="Settings with the Connections card showing AI and email status" loading="lazy"></figure>
-    <div class="panel"><h3>What's there</h3>
+    <figure><img src="img/studio/v2-settings.png" alt="Settings with Learner experience, Knowledge checks, Certificates and the Save settings bar" loading="lazy"></figure>
+    <div class="panel"><h3>What's there, top to bottom</h3>
       <ul class="dots">
-        <li><b>New, Connections:</b> a green dot shows the <b>AI course builder</b> and <b>Email</b> are working. Today both are connected.</li>
-        <li>If email ever shows "Not connected", <b>Nudge</b> opens your own email app instead, so reminders still go out.</li>
-        <li>Unchanged: <b>Single sign-on</b> with its live check, recent sign-ins, role changes, sign-in rules, the welcome message, the pass mark and the <b>certificate</b> (name and signature).</li>
+        <li><b>Learner experience:</b> the <b>welcome message</b> on every learner's Overview, and <b>Let learners rate and review courses</b> on or off.</li>
+        <li><b>Knowledge checks:</b> the <b>pass mark</b> to unlock the next module (default 70%). Final assessments have their own pass mark on each path.</li>
+        <li><b>Certificates:</b> <b>Signatory name</b> and <b>title</b>, the academy name, and the <b>signature</b> (upload or draw it).</li>
+        <li>One <b>Save settings</b> bar: it says "Unsaved changes" until you save, then "All changes saved".</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Follow up</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Settings: connections">
+  <p class="eyebrow">Studio · Settings, further down</p>
+  <h2>Certificate preview, Connections and sign-in</h2>
+  <div class="cols">
+    <div class="panel"><h3>Below the Save bar</h3>
+      <ul class="dots">
+        <li><b>Certificate preview:</b> how certificates look with your signatory and signature.</li>
+        <li><b>Connections:</b> a green dot shows the <b>AI course builder</b> and <b>Email</b> are working. Today both are connected.</li>
+        <li>If email ever shows "Not connected", <b>Nudge</b> opens your own email app and invitations give a link to copy, so nothing is blocked.</li>
+        <li><b>Single sign-on</b> with Executive OS: a live check, recent sign-ins and role changes, then <b>Accounts and roles</b> and <b>Sign-in rules</b>.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>Try it</h3>
+      <ol class="steps">
+        <li>Change the <b>pass mark</b>, for example to 80.</li>
+        <li>Click <b>Save settings</b>.</li>
+        <li>The very next knowledge check any learner takes uses the new pass mark. We tested this live on 15 December.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>Follow up</span><span></span></div>
+</section>
+
+<section class="slide" data-title="On a phone">
+  <p class="eyebrow">Studio on a phone · new</p>
+  <h2>On a phone: tabs under the header</h2>
+  <div class="cols">
+    <div class="phones">
+      <figure><img src="img/studio/v2-phone-tabs.png" alt="Studio dashboard on a phone with the row of tabs under the header" loading="lazy"></figure>
+      <figure><img src="img/studio/v2-phone-settings.png" alt="Settings on a phone with the Save settings bar at the bottom" loading="lazy"></figure>
+    </div>
+    <div class="panel"><h3>How it works</h3>
+      <ul class="dots">
+        <li>Every Studio screen is a <b>tab</b> under the header: Dashboard, Courses, Learning Paths, Learners, Reports, Reviews, Settings and Create with AI.</li>
+        <li><b>Swipe the tabs sideways</b> to reach the rest. The screen you're on is highlighted and kept in view.</li>
+        <li>On Settings, the <b>Save settings</b> bar stays at the bottom of the screen while you scroll.</li>
+        <li>Tables scroll sideways; everything else fits the screen.</li>
       </ul>
     </div>
   </div>
@@ -559,18 +642,22 @@
 
 <section class="slide" data-title="Tested and live">
   <p class="eyebrow">Status</p>
-  <h2>Tested and live on 14 December</h2>
+  <h2>Tested and live, 14 and 15 December</h2>
   <table class="wrap tight">
     <thead><tr><th>Check</th><th>Result</th></tr></thead>
     <tbody>
       <tr><td>All Studio pages on the live site</td><td>Open with no errors</td></tr>
       <tr><td>Create with AI, live test</td><td>Outline in 6 seconds; 2 modules about 35 seconds each, each with 2 lessons, 8 flashcards and 5 questions</td></tr>
       <tr><td>Preview, enroll, nudge, reports (live test)</td><td>All worked; the enrollment and nudge emails were sent</td></tr>
+      <tr><td>Course from a real PDF (15 Dec)</td><td>Outline in 5 seconds, 2 modules; 7 of the document's 8 specific facts (form numbers, limits, deadlines) were in the lessons</td></tr>
+      <tr><td>Course from a Word file (15 Dec)</td><td>1 module in 27 seconds; all 7 of the document's facts were in the lessons</td></tr>
+      <tr><td>Files that can't be used (15 Dec)</td><td>Scanned PDF, old .doc and a 5 MB file were each refused with a clear message</td></tr>
+      <tr><td>Pass mark change (15 Dec)</td><td>The same answers (4 of 5) failed at 100% and passed at 80%</td></tr>
       <tr><td>Database checks</td><td>28 of 28 passed</td></tr>
       <tr><td>All 11 screens on desktop and phone, light and dark</td><td>Nothing cut off or overflowing</td></tr>
     </tbody>
   </table>
-  <div class="tip"><b>Worth trying yourself next:</b> upload a real PDF or Word document into Create with AI.</div>
+  <div class="tip"><b>All tests used test accounts</b>, and the test courses were deleted afterwards.</div>
   <div class="foot"><span>Status</span><span></span></div>
 </section>
 
