@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Launch Walkthrough</title>
+<meta name="description" content="Walkthrough of everything built for the MadeEA mobile launch: Delete my account in both apps, the MadeEA and MadeEA Academy apps, testing on phones, store submission and the Tasks fix on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f6f7; --surface: #ffffff; --surface-2: #f1f1f3; --text: #1c1c1e; --muted: #5f5f66; --faint: #74747a;
+    --line: #e5e5e9; --accent: #d2562b; --accent-ink: #b8471f; --accent-soft: #fbece5; --good: #16804b; --good-soft: #e6f4ec;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+      --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+    --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-ink); }
+
+  /* ── deck chrome ── */
+  .bar { position: fixed; inset: 0 0 auto 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
+  .brand { font-weight: 800; letter-spacing: .02em; }
+  .brand b { color: var(--accent); }
+  .bar .spacer { flex: 1; }
+  .bar .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+  .btn { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px;
+    height: 34px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .progress { position: fixed; top: 56px; left: 0; height: 3px; background: var(--accent); width: 0; transition: width .25s; z-index: 10; }
+
+  .deck { padding: 80px 20px 40px; }
+  .slide { max-width: 1080px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 44px 52px; min-height: calc(100vh - 140px); display: flex; flex-direction: column; }
+  .js .slide { display: none; }
+  .js .slide.on { display: flex; animation: in .25s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; }
+  h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 64ch; }
+  h2 + .cols, h2 + table, h2 + .grid { margin-top: 18px; }
+  .where { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); background: var(--surface-2);
+    border-radius: 999px; padding: 4px 12px; margin: 0 0 22px; width: fit-content; }
+  .where b { color: var(--text); font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+  .panel { background: var(--surface-2); border-radius: 14px; padding: 20px 22px; }
+  .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin: 0 0 12px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  ul.dots { margin: 0; padding: 0 0 0 18px; }
+  ul.dots li { margin-bottom: 8px; }
+  ul.dots li::marker { color: var(--accent); }
+  .tip { margin-top: 18px; background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .tip b { color: var(--accent-ink); }
+  .ok { background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tile { background: var(--surface-2); border-radius: 14px; padding: 18px; }
+  .tile b { display: block; margin-bottom: 4px; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .tile .n { color: var(--accent-ink); font-weight: 800; font-size: 13px; letter-spacing: .08em; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; width: 50%; }
+  table.tight td { padding: 6px 10px; font-size: 14px; }
+  .foot { margin-top: auto; padding-top: 22px; color: var(--faint); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; }
+  .section { justify-content: center; }
+  .section .big { font-size: 15px; font-weight: 800; color: var(--accent-ink); letter-spacing: .14em; }
+  .kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: 13px; background: var(--surface); }
+
+  /* ── overview ── */
+  .overview { position: fixed; inset: 56px 0 0 0; background: var(--bg); overflow: auto; padding: 24px 20px; display: none; z-index: 9; }
+  .overview.open { display: block; }
+  .overview .list { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .overview button { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .overview button:hover { border-color: var(--accent); }
+  .overview button small { display: block; color: var(--faint); font-size: 12px; }
+
+  /* ── phone: no deck, one long page ── */
+  @media (max-width: 860px) {
+    .js .slide { display: flex; animation: none; }
+    .slide { padding: 26px 18px; min-height: 0; margin-bottom: 14px; border-radius: 14px; }
+    .cols, .grid { grid-template-columns: 1fr; }
+    .bar .nav, .bar .count, .progress { display: none; }
+    .lede { font-size: 17px; }
+    td:first-child { white-space: normal; }
+  }
+  @media print {
+    .bar, .progress, .overview { display: none !important; }
+    .deck { padding: 0; }
+    .js .slide, .slide { display: flex !important; break-after: page; min-height: 0; box-shadow: none; }
+  }
+  figure { margin: 0; } figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
+  .where { max-width: 100%; flex-wrap: wrap; }
+  @media (max-width: 640px) { .where { display: block; } }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 460px; } .phones img { border-radius: 18px; }
+  @media (max-width: 640px) { td, th, li, .panel b { overflow-wrap: anywhere; } .cols > * { min-width: 0; } table.wrap td:first-child { width: auto; } table { font-size: 14px; } td, th { padding: 8px 6px; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="brand">MADE<b>/</b>EA · Mobile launch walkthrough</span>
+  <span class="spacer"></span>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button class="btn nav" id="prev" aria-label="Previous slide">‹ Back</button>
+  <button class="btn nav" id="next" aria-label="Next slide">Next ›</button>
+  <button class="btn" id="all">All slides</button>
+  <button class="btn" id="theme" aria-label="Switch light or dark">◐</button>
+</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview" role="dialog" aria-label="All slides"><div class="list" id="list"></div></div>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-title="Title">
+  <p class="eyebrow">MadeEA · Mobile launch walkthrough · 22 December 2026</p>
+  <h1>Getting MadeEA onto phones: every change, what it does and how to use it</h1>
+  <p class="lede">Built from the <b>21 December call</b> and <b>Prince's priority list</b>: the apps go to the App Store and Google Play by <b>28 December</b>. This walkthrough covers each change, what it's for, and the steps for the people who use it: team members, admins, testers and whoever submits the apps.</p>
+  <div class="grid">
+    <div class="tile"><span class="n">01 · LIVE</span><b>Delete my account</b><span>In Executive OS and the Academy, with an admin list and a public page. Apple and Google require it.</span></div>
+    <div class="tile"><span class="n">02 · BUILT</span><b>The two apps</b><span>MadeEA and MadeEA Academy. Android test builds are ready to install; the iPhone build needs a Mac.</span></div>
+    <div class="tile"><span class="n">03 · READY</span><b>Store submission</b><span>Plan, listing text, privacy answers, screenshots, graphics and a reviewer account.</span></div>
+  </div>
+  <div class="tip"><b>About the screenshots:</b> they come from the QA Sandbox with a made-up client (Alex Morgan) and a sample user (Sam Taylor). No real client data is shown.</div>
+  <div class="foot"><span>Use <span class="kbd">←</span> <span class="kbd">→</span> or the buttons to move. "All slides" jumps anywhere.</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Everything at a glance">
+  <p class="eyebrow">At a glance</p>
+  <h2>What changed, and where to find it</h2>
+  <table class="wrap tight">
+    <thead><tr><th>Change</th><th>What it's for</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Delete my account (team)</td><td>Anyone can ask to close their account from inside the app</td><td>Executive OS → Settings</td></tr>
+      <tr><td>Delete my account (clients)</td><td>Clients can do the same from their portal</td><td>Client portal → Settings</td></tr>
+      <tr><td>Delete my account (Academy)</td><td>The same request, from the Academy</td><td>Academy → Profile</td></tr>
+      <tr><td>Account deletion requests</td><td>Admins see each request and its due date, and close it</td><td>Executive OS → Admin Panel</td></tr>
+      <tr><td>Public deletion page</td><td>How to ask without signing in (Google asks for this)</td><td>hub.madeea.io/delete-account</td></tr>
+      <tr><td>MadeEA and MadeEA Academy apps</td><td>The two phone apps for the stores</td><td>Android test builds, iPhone project</td></tr>
+      <tr><td>Publishing plan and listings</td><td>Who does what, dates, store text and privacy answers</td><td>Reports site</td></tr>
+      <tr><td>Screenshots, graphics, reviewer account</td><td>Everything the stores ask for at submission</td><td>store-screenshots folder</td></tr>
+      <tr><td>Tasks on phones</td><td>The AI buttons no longer squeeze and overlap</td><td>Executive OS → Tasks</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>At a glance</span><span></span></div>
+</section>
+
+<!-- 01 -->
+<section class="slide section" data-title="Section: Delete my account">
+  <p class="big">01 · DELETE MY ACCOUNT</p>
+  <h1>Closing an account, in both apps</h1>
+  <p class="lede">Apple and Google both reject apps where you can create an account but can't delete it. Everyone can now ask from inside the app. An admin finishes the deletion within 30 days.</p>
+</section>
+
+<section class="slide" data-title="How it works">
+  <p class="eyebrow">Delete my account · Overview</p>
+  <h2>How a deletion request works</h2>
+  <div class="cols">
+    <div class="panel"><h3>The journey</h3>
+      <ol class="steps">
+        <li><b>The person asks</b> from Settings (Executive OS) or Profile (Academy). They can give a reason and must type DELETE to confirm.</li>
+        <li><b>They keep access.</b> Their account works as normal until it's deleted, and they can cancel any time before then.</li>
+        <li><b>An admin sees it</b> on the Admin Panel with the date it's due (30 days after the request).</li>
+        <li><b>The admin deletes the person</b> in Supabase, then clicks <b>Mark done</b>.</li>
+      </ol>
+    </div>
+    <div class="panel"><h3>Good to know</h3>
+      <ul class="dots">
+        <li><b>One account, one request.</b> The same login works in both apps, so a request from either covers both.</li>
+        <li><b>Only one open request</b> per person. Asking again just shows the one already made.</li>
+        <li><b>Only admins</b> can complete a request. Nobody else can see other people's requests.</li>
+        <li>A short record that the request was made and completed is kept, even after the person is deleted.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Delete my account</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Asking to delete (Executive OS)">
+  <p class="eyebrow">Delete my account · For team members and clients</p>
+  <h2>Asking to delete, from Executive OS</h2>
+  <p class="where">Where: <b>Executive OS → Settings</b>, last card. Clients: <b>their portal → Settings</b></p>
+  <div class="cols">
+    <div>
+      <figure><img src="img/mobile-walk/del-card.jpg" alt="Delete my account card with a red Delete my account button" loading="lazy"></figure>
+      <figure style="margin-top:14px"><img src="img/mobile-walk/del-form.jpg" alt="Delete form with a reason, DELETE typed in the confirm box, and the Delete my account and Keep my account buttons" loading="lazy"></figure>
+    </div>
+    <div class="panel"><h3>Steps</h3>
+      <ol class="steps">
+        <li>Scroll to the bottom of <b>Settings</b> and click <b>Delete my account…</b></li>
+        <li>Optionally say why you're leaving.</li>
+        <li>Type <b>DELETE</b> in the box. The red button only works once it's typed.</li>
+        <li>Click <b>Delete my account</b>. Changed your mind? Click <b>Keep my account</b> instead.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>Delete my account</span><span></span></div>
+</section>
+
+<section class="slide" data-title="After asking, and cancelling">
+  <p class="eyebrow">Delete my account · After asking</p>
+  <h2>What the person sees next, and how to cancel</h2>
+  <p class="where">Where: the same card in <b>Settings</b></p>
+  <div class="cols">
+    <figure><img src="img/mobile-walk/del-pending.jpg" alt="Delete my account card saying the deletion was requested, with a Cancel the request button" loading="lazy"></figure>
+    <div class="panel"><h3>What happens</h3>
+      <ul class="dots">
+        <li>The card confirms the date of the request and says an admin will delete the account within 30 days.</li>
+        <li>The person can <b>keep using the app</b> until then.</li>
+        <li><b>Cancel the request</b> withdraws it straight away, and it disappears from the admin list.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Delete my account</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Asking from the Academy">
+  <p class="eyebrow">Delete my account · Academy</p>
+  <h2>The same request, from the Academy</h2>
+  <p class="where">Where: <b>academy.madeea.io → Profile</b>, last card</p>
+  <div class="cols">
+    <div class="phones" style="grid-template-columns:1fr;max-width:280px"><figure><img src="img/mobile-walk/del-academy-phone.jpg" alt="Academy Profile on a phone showing the pending deletion request and Cancel the request" loading="lazy"></figure></div>
+    <div class="panel"><h3>How it fits together</h3>
+      <ul class="dots">
+        <li>The Academy card works the same way: reason, type DELETE, confirm.</li>
+        <li>Because it's one account, a request made in Executive OS <b>also shows here</b>, and the other way round. In testing, a request made in Executive OS was cancelled from the Academy.</li>
+        <li>The message says "Until then you can keep learning."</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Delete my account</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Handling requests (admins)">
+  <p class="eyebrow">Delete my account · For admins</p>
+  <h2>Handling deletion requests</h2>
+  <p class="where">Where: <b>Executive OS → Settings → Admin Panel</b>. Only shows when there's an open request</p>
+  <figure><img src="img/mobile-walk/del-admin.jpg" alt="Account deletion requests panel listing one request with email, date asked, app, due date, reason and a Mark done button" loading="lazy"></figure>
+  <div class="cols" style="margin-top:18px">
+    <div class="panel"><h3>Steps</h3>
+      <ol class="steps">
+        <li>Check the request: email, date asked, which app, <b>due date</b> and reason.</li>
+        <li>In <b>Supabase → Authentication → Users</b>, find the email and delete the user. This removes their sign-in and everything linked to them.</li>
+        <li>Back on the Admin Panel, click <b>Mark done</b>.</li>
+      </ol>
+    </div>
+    <div class="panel"><h3>Rules</h3>
+      <ul class="dots">
+        <li>Finish each one <b>before its due date</b> (30 days). The stores expect it.</li>
+        <li>The "1 open" badge counts what's left to do.</li>
+        <li>The sample address in the picture replaces a QA test account's.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Delete my account</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Public deletion page">
+  <p class="eyebrow">Delete my account · Public page</p>
+  <h2>Asking without the app: the public page</h2>
+  <p class="where">Where: <b>hub.madeea.io/delete-account</b> and <b>academy.madeea.io/delete-account</b></p>
+  <div class="cols">
+    <figure><img src="img/mobile-walk/del-public.jpg" alt="Delete your account page explaining how to ask from inside the app, without signing in, and what is deleted" loading="lazy"></figure>
+    <div class="panel"><h3>What it's for</h3>
+      <ul class="dots">
+        <li><b>Google Play asks for this link</b> in the Data safety form, for people who no longer have the app.</li>
+        <li>It explains how to ask from inside each app, or by email without signing in.</li>
+        <li>It lists <b>what is deleted</b> and <b>what is kept</b> (only records that belong to a client's workspace, no longer linked to the person).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>To change:</b> the email shown is the one in the privacy policy. Once there's a madeea.io support address, both should switch to it.</div>
+  <div class="foot"><span>Delete my account</span><span></span></div>
+</section>
+
+<!-- 02 -->
+<section class="slide section" data-title="Section: The two apps">
+  <p class="big">02 · THE APPS</p>
+  <h1>MadeEA and MadeEA Academy on phones</h1>
+  <p class="lede">What the apps are, how to install the Android test builds, what to test, and what works differently on a phone.</p>
+</section>
+
+<section class="slide" data-title="What the apps are">
+  <p class="eyebrow">The apps · Overview</p>
+  <h2>Two apps that open the live site</h2>
+  <div class="cols">
+    <div class="phones"><figure><img src="img/mobile-walk/app-today.jpg" alt="MadeEA app on an iPhone showing the Today page" loading="lazy"></figure><figure><img src="img/mobile-walk/app-today-android.jpg" alt="MadeEA app on an Android phone showing the Today page" loading="lazy"></figure></div>
+    <div class="panel"><h3>How they work</h3>
+      <ul class="dots">
+        <li><b>MadeEA</b> opens Executive OS (hub.madeea.io). <b>MadeEA Academy</b> opens the Academy (academy.madeea.io).</li>
+        <li>Each has its own icon, name and launch screen.</li>
+        <li><b>Updates are instant.</b> Because the apps show the live site, every fix and every new AI agent reaches them as soon as it's live, with no new store review.</li>
+        <li>Only changes to the app itself (icon, name, permissions) need a new store release.</li>
+        <li>Same login as the website. Nothing new to remember.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>The apps</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Installing the Android test build">
+  <p class="eyebrow">The apps · For testers</p>
+  <h2>Installing the Android test build</h2>
+  <p class="where">Files: <b>MadeEA mobile test builds</b> folder: <b>MadeEA-eos-test-2.apk</b> and <b>MadeEA-academy-test-2.apk</b></p>
+  <div class="cols">
+    <div class="panel"><h3>Steps</h3>
+      <ol class="steps">
+        <li>Send the APK file to your Android phone (WhatsApp to yourself, Google Drive or email).</li>
+        <li>Open it on the phone. Android asks to <b>allow installs from this source</b>: allow it for the app you opened the file from.</li>
+        <li>Tap <b>Install</b>. Google Play Protect may warn that the app is unknown: choose <b>Install anyway</b>. That's normal for a test build.</li>
+        <li>Open <b>MadeEA</b> and sign in with your usual email and password.</li>
+      </ol>
+    </div>
+    <div class="panel"><h3>iPhone testers</h3>
+      <ul class="dots">
+        <li>The iPhone build needs a Mac and the approved Apple developer account. It will come through <b>TestFlight</b>.</li>
+        <li>Until then, test on iPhone in <b>Safari at hub.madeea.io</b>: the app shows the same site.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>These are test builds.</b> The store versions will be signed release builds. The test app can be uninstalled at any time.</div>
+  <div class="foot"><span>The apps</span><span></span></div>
+</section>
+
+<section class="slide" data-title="What to test">
+  <p class="eyebrow">The apps · For testers</p>
+  <h2>What to test on your phone, 22 to 27 December</h2>
+  <div class="cols">
+    <div class="panel"><h3>Checklist</h3>
+      <ul class="dots">
+        <li>Sign in, sign out, sign in again.</li>
+        <li><b>Today:</b> the numbers and the Plan my day, Catch me up and Draft follow-ups buttons.</li>
+        <li><b>Tasks:</b> create, edit, move and complete a task. Try the three AI buttons.</li>
+        <li><b>Clients, Notes, Inbox, Calendar:</b> open, scroll, search.</li>
+        <li><b>Madeline:</b> ask a question and check the answer.</li>
+        <li><b>Voice notes:</b> the phone asks for the microphone once. Allow it.</li>
+        <li><b>Attachments:</b> upload a photo or file (camera and photo permissions).</li>
+        <li>Turn on airplane mode, open the app, then turn it off and tap <b>Try again</b>.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>When something is wrong</h3>
+      <ul class="dots">
+        <li>Take a screenshot.</li>
+        <li>Say <b>which phone</b>, <b>which page</b> and <b>what you tapped</b>.</li>
+        <li>Send it to Bryan. Fixes go live on the website, and the app picks them up on the next open.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>The apps</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Offline and permissions">
+  <p class="eyebrow">The apps · Built-in behaviour</p>
+  <h2>No internet, and phone permissions</h2>
+  <div class="cols">
+    <div class="phones" style="grid-template-columns:1fr;max-width:240px"><figure><img src="img/mobile-walk/offline.jpg" alt="You're offline screen with the MadeEA logo and a Try again button" loading="lazy"></figure></div>
+    <div class="panel"><h3>What the app does</h3>
+      <ul class="dots">
+        <li><b>Offline:</b> instead of a blank screen or an error, the app shows "You're offline" with <b>Try again</b>.</li>
+        <li><b>Microphone</b> (MadeEA only): asked the first time you record a voice note.</li>
+        <li><b>Camera and photos:</b> asked the first time you attach a photo or file.</li>
+        <li>Each request explains why in plain words. Apple rejects apps without these explanations.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>The apps</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Known limits on phones">
+  <p class="eyebrow">The apps · Known limits</p>
+  <h2>What works differently on a phone</h2>
+  <table class="wrap">
+    <thead><tr><th>What</th><th>Why, and what happens next</th></tr></thead>
+    <tbody>
+      <tr><td>Clock-in screenshots</td><td>Phones don't let a website capture the screen, so shift screenshots can't be taken from the app. <b>Decision needed from Prince:</b> allow phone shifts without screenshots, or keep clock-in on desktop only.</td></tr>
+      <tr><td>Opening the Academy from MadeEA</td><td>The Learn link opens the phone's browser rather than the Academy app. Fine for launch. Once both apps are live, it can open the Academy app instead.</td></tr>
+      <tr><td>iPad</td><td>iPhone only for launch, so no iPad screenshots are needed. iPad can be added later.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>The apps</span><span></span></div>
+</section>
+
+<!-- 03 -->
+<section class="slide section" data-title="Section: Store submission">
+  <p class="big">03 · STORE SUBMISSION</p>
+  <h1>Everything the stores ask for</h1>
+  <p class="lede">The plan to 28 December, the listing text and privacy answers, the screenshots and graphics, and the reviewer account.</p>
+</section>
+
+<section class="slide" data-title="The plan to 28 December">
+  <p class="eyebrow">Store submission · Plan</p>
+  <h2>Who does what, up to 28 December</h2>
+  <table class="wrap tight">
+    <thead><tr><th>When</th><th>What</th><th>Who</th></tr></thead>
+    <tbody>
+      <tr><td>Tue 22</td><td>Account deletion live, both apps built, Android test builds shared <span class="ok">Done</span></td><td>Bryan</td></tr>
+      <tr><td>22 to 23</td><td>Register the Apple and Google Play company accounts. Check the D-U-N-S number</td><td>Bryan, Prince</td></tr>
+      <tr><td>Wed 23</td><td>iPhone test build on TestFlight (needs a Mac and the Apple account)</td><td>Bryan</td></tr>
+      <tr><td>22 to 27</td><td>Team tests on real phones; fixes go live on the website</td><td>Team, Bryan</td></tr>
+      <tr><td>Thu 24</td><td>Design sign-off</td><td>Abder, Prince</td></tr>
+      <tr><td>26 to 27</td><td>Signed release builds; listings, screenshots and privacy answers entered; reviewer account checked</td><td>Bryan</td></tr>
+      <tr><td>Mon 28</td><td>Submit MadeEA to Google Play and the App Store. The Academy app follows once MadeEA is approved</td><td>Bryan, Abder</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>Biggest risk:</b> company developer accounts need a D-U-N-S number. If MadeEA doesn't have one, it can take a while. Full details in the <a href="madeea-mobile-publishing-plan.html">publishing plan</a>.</div>
+  <div class="foot"><span>Store submission</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Listing text and privacy answers">
+  <p class="eyebrow">Store submission · Listing</p>
+  <h2>Store listing text and privacy answers, ready to paste</h2>
+  <p class="where">Where: <b><a href="madeea-mobile-publishing-plan.html">Publishing plan and store listings</a></b>, Part 2</p>
+  <div class="cols">
+    <div class="panel"><h3>What's there</h3>
+      <ul class="dots">
+        <li><b>Name:</b> MadeEA Executive OS. <b>Subtitle:</b> Your EA team's AI workspace.</li>
+        <li>Short description, promotional text, full description, keywords and category, each within the stores' length limits.</li>
+        <li><b>Review notes</b> for Apple and Google: how to sign in and what to look at.</li>
+        <li><b>Privacy answers</b> for Apple's App Privacy section and Google's Data safety form.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>How to use it</h3>
+      <ol class="steps">
+        <li>Open the page and copy each field into App Store Connect or the Play Console.</li>
+        <li>Fill the parts in [brackets] once Prince has answered (company name, support email).</li>
+        <li>Paste the reviewer login into the review notes (see "Reviewer account").</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>Store submission</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Screenshots and graphics">
+  <p class="eyebrow">Store submission · Images</p>
+  <h2>Screenshots and Google Play graphics</h2>
+  <p class="where">Where: <b>MadeEA mobile test builds → store-screenshots</b></p>
+  <figure style="max-width:620px"><img src="img/mobile-walk/feature.jpg" alt="Google Play feature graphic for MadeEA Executive OS" loading="lazy"></figure>
+  <div class="cols" style="margin-top:18px">
+    <div class="panel"><h3>In the folder</h3>
+      <table class="tight">
+        <tbody>
+          <tr><td>iphone-6.9in</td><td>6 screenshots at 1320 × 2868, the size App Store Connect asks for</td></tr>
+          <tr><td>android-phone</td><td>6 screenshots at 1080 × 1920</td></tr>
+          <tr><td>google-play-graphics</td><td>512 px icon and the 1024 × 500 feature graphic</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel"><h3>The six screens, in order</h3>
+      <ol class="steps"><li>Today</li><li>Tasks</li><li>Client profile</li><li>Notes</li><li>Madeline</li><li>Settings (shows Delete my account)</li></ol>
+    </div>
+  </div>
+  <div class="foot"><span>Store submission</span><span></span></div>
+</section>
+
+<section class="slide" data-title="The six screenshots">
+  <p class="eyebrow">Store submission · Images</p>
+  <h2>A look at the screenshots</h2>
+  <div class="grid" style="max-width:640px">
+    <figure><img src="img/mobile-walk/app-tasks.jpg" alt="Tasks screenshot on Android" loading="lazy"></figure>
+    <figure><img src="img/mobile-walk/app-client.jpg" alt="Client profile screenshot of the sample client Alex Morgan" loading="lazy"></figure>
+    <figure><img src="img/mobile-walk/app-madeline.jpg" alt="Madeline answering what to focus on today" loading="lazy"></figure>
+  </div>
+  <div class="tip"><b>All sample data:</b> Alex Morgan, Northwind Ventures and Sam Taylor are made up, so no real client appears in the stores.</div>
+  <div class="foot"><span>Store submission</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Reviewer account">
+  <p class="eyebrow">Store submission · Reviewer account</p>
+  <h2>The account Apple and Google sign in with</h2>
+  <div class="cols">
+    <div class="panel"><h3>What it is</h3>
+      <ul class="dots">
+        <li>Reviewers must sign in to check the app. They get their own account: <b>bryansumait.automate+appreview@gmail.com</b>.</li>
+        <li>It lives in the <b>QA Sandbox</b>, a separate test workspace, so reviewers never see real clients.</li>
+        <li>It shows as <b>Sam Taylor</b>, an admin, with one sample client (Alex Morgan), 9 tasks and 2 notes.</li>
+        <li>The password is kept in the team's secure QA file, not in this deck.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>Before submitting</h3>
+      <ol class="steps">
+        <li>Sign in once to check it still works.</li>
+        <li>Make sure a few tasks are due in the coming days, so nothing looks overdue.</li>
+        <li>Paste the email and password into the review notes in each store.</li>
+        <li>Don't use this account for anything else, and don't delete its sample data.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="foot"><span>Store submission</span><span></span></div>
+</section>
+
+<!-- 04 -->
+<section class="slide" data-title="Tasks fixed on phones">
+  <p class="eyebrow">Also fixed · Executive OS</p>
+  <h2>Tasks page fixed on phones</h2>
+  <p class="where">Where: <b>Executive OS → Tasks</b>, on any phone</p>
+  <div class="cols">
+    <div class="phones" style="grid-template-columns:1fr;max-width:280px"><figure><img src="img/mobile-walk/app-tasks.jpg" alt="Tasks on a phone with Prioritize board, Break down a task and Find stuck tasks on clean lines, then Templates and New task below" loading="lazy"></figure></div>
+    <div class="panel"><h3>What changed</h3>
+      <ul class="dots">
+        <li><b>Before:</b> on phones the three AI buttons (Prioritize board, Break down a task, Find stuck tasks) were squeezed into a narrow column and their words overlapped.</li>
+        <li><b>Now:</b> each AI button keeps its label on one line, and Recently deleted, Templates and New task move to their own row below.</li>
+        <li>The same header is used across the app, so other pages also tidy up on small screens. <b>Desktop is unchanged.</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Also fixed</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Tested and live">
+  <p class="eyebrow">Checks</p>
+  <h2>Tested and live</h2>
+  <table class="wrap tight">
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Delete button stays off until DELETE is typed</td><td><span class="ok">Pass</span></td></tr>
+      <tr><td>Request shows as pending in Executive OS and the Academy</td><td><span class="ok">Pass</span></td></tr>
+      <tr><td>Admin Panel lists it with the due date and reason</td><td><span class="ok">Pass</span></td></tr>
+      <tr><td>Cancel from the Academy removes it everywhere</td><td><span class="ok">Pass</span></td></tr>
+      <tr><td>Someone who isn't an admin can't complete a request</td><td><span class="ok">Pass</span></td></tr>
+      <tr><td>Public deletion pages load on both sites</td><td><span class="ok">Pass</span></td></tr>
+      <tr><td>Android test builds made on GitHub, right app name and address</td><td><span class="ok">Pass</span></td></tr>
+      <tr><td>Tasks and 7 other pages on small phones, large phones and desktop: no overlaps or sideways scrolling</td><td><span class="ok">Pass</span></td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>Checks</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Decisions needed">
+  <p class="eyebrow">Next</p>
+  <h2>Decisions needed, and what's next</h2>
+  <div class="cols">
+    <div class="panel"><h3>From Prince</h3>
+      <ul class="dots">
+        <li>D-U-N-S number, and the exact company name and address for the store accounts.</li>
+        <li>OK the app IDs <b>io.madeea.eos</b> and <b>io.madeea.academy</b>. They can't change after publishing.</li>
+        <li>A madeea.io support email for the stores and the privacy page.</li>
+        <li>Clock-in on phones: without screenshots, or desktop only.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>From the team</h3>
+      <ul class="dots">
+        <li><b>Bryan:</b> Apple and Google Play company accounts.</li>
+        <li><b>Everyone:</b> install the Android test build and report issues by 27 December.</li>
+        <li><b>Someone with a Mac:</b> make the iPhone build.</li>
+        <li><b>Abder:</b> design sign-off, and help with the submission.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>After 28 December:</b> answer the store reviewers' questions quickly, then the AI agents start, one at a time, and reach the apps as soon as they're live.</div>
+  <div class="foot"><span>Next</span><span></span></div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var n = slides.length, i = 0;
+  var count = document.getElementById("count"), bar = document.getElementById("progress");
+  var ov = document.getElementById("overview"), list = document.getElementById("list");
+
+  slides.forEach(function (s, k) {
+    var f = s.querySelector(".foot > span:last-child");
+    if (f) f.textContent = (k + 1) + " / " + n;
+    var b = document.createElement("button");
+    b.innerHTML = "<small>" + (k + 1) + "</small>" + (s.getAttribute("data-title") || "Slide");
+    b.addEventListener("click", function () { show(k); ov.classList.remove("open"); });
+    list.appendChild(b);
+  });
+
+  function show(k) {
+    i = Math.max(0, Math.min(n - 1, k));
+    slides.forEach(function (s, j) { s.classList.toggle("on", j === i); });
+    count.textContent = (i + 1) + " / " + n;
+    bar.style.width = ((i + 1) / n * 100) + "%";
+    if (history.replaceState) history.replaceState(null, "", "#" + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+  document.getElementById("all").addEventListener("click", function () { ov.classList.toggle("open"); });
+  document.getElementById("theme").addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(n - 1);
+    else if (e.key === "Escape") ov.classList.remove("open");
+    else if (e.key === "g" || e.key === "G") ov.classList.toggle("open");
+  });
+  var start = parseInt((location.hash || "").slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+</body>
+</html>
