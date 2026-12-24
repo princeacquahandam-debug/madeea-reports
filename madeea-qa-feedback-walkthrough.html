@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Feedback Walkthrough</title>
+<meta name="description" content="Walkthrough of the 24 December QA fixes for the MadeEA mobile launch: walkthroughs on phones, the offline screen, a QA login and a sample Academy course, and what is still open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f6f7; --surface: #ffffff; --surface-2: #f1f1f3; --text: #1c1c1e; --muted: #5f5f66; --faint: #74747a;
+    --line: #e5e5e9; --accent: #d2562b; --accent-ink: #b8471f; --accent-soft: #fbece5; --good: #16804b; --good-soft: #e6f4ec;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 30px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+      --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111113; --surface: #1c1c1f; --surface-2: #27272b; --text: #ededef; --muted: #a8a8b0; --faint: #8b8b93;
+    --line: #2e2e33; --accent: #e8693c; --accent-ink: #f08a62; --accent-soft: #3a2219; --good: #4cc98d; --good-soft: #143024;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent-ink); }
+
+  /* ── deck chrome ── */
+  .bar { position: fixed; inset: 0 0 auto 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
+  .brand { font-weight: 800; letter-spacing: .02em; }
+  .brand b { color: var(--accent); }
+  .bar .spacer { flex: 1; }
+  .bar .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+  .btn { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 8px;
+    height: 34px; padding: 0 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn:hover { border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .progress { position: fixed; top: 56px; left: 0; height: 3px; background: var(--accent); width: 0; transition: width .25s; z-index: 10; }
+
+  .deck { padding: 80px 20px 40px; }
+  .slide { max-width: 1080px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 44px 52px; min-height: calc(100vh - 140px); display: flex; flex-direction: column; }
+  .js .slide { display: none; }
+  .js .slide.on { display: flex; animation: in .25s ease; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 10px; }
+  h1 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; }
+  h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; margin: 0 0 8px; letter-spacing: -.01em; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 64ch; }
+  h2 + .cols, h2 + table, h2 + .grid { margin-top: 18px; }
+  .where { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); background: var(--surface-2);
+    border-radius: 999px; padding: 4px 12px; margin: 0 0 22px; width: fit-content; }
+  .where b { color: var(--text); font-weight: 600; }
+
+  .cols { display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: start; }
+  .panel { background: var(--surface-2); border-radius: 14px; padding: 20px 22px; }
+  .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin: 0 0 12px; }
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 12px 40px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  ul.dots { margin: 0; padding: 0 0 0 18px; }
+  ul.dots li { margin-bottom: 8px; }
+  ul.dots li::marker { color: var(--accent); }
+  .tip { margin-top: 18px; background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .tip b { color: var(--accent-ink); }
+  .ok { background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tile { background: var(--surface-2); border-radius: 14px; padding: 18px; }
+  .tile b { display: block; margin-bottom: 4px; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .tile .n { color: var(--accent-ink); font-weight: 800; font-size: 13px; letter-spacing: .08em; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  table.wrap td:first-child { white-space: normal; width: 50%; }
+  table.tight td { padding: 6px 10px; font-size: 14px; }
+  .foot { margin-top: auto; padding-top: 22px; color: var(--faint); font-size: 13px; display: flex; justify-content: space-between; gap: 12px; }
+  .section { justify-content: center; }
+  .section .big { font-size: 15px; font-weight: 800; color: var(--accent-ink); letter-spacing: .14em; }
+  .kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 0 6px; font-size: 13px; background: var(--surface); }
+
+  /* ── overview ── */
+  .overview { position: fixed; inset: 56px 0 0 0; background: var(--bg); overflow: auto; padding: 24px 20px; display: none; z-index: 9; }
+  .overview.open { display: block; }
+  .overview .list { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .overview button { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 12px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  .overview button:hover { border-color: var(--accent); }
+  .overview button small { display: block; color: var(--faint); font-size: 12px; }
+
+  /* ── phone: no deck, one long page ── */
+  @media (max-width: 860px) {
+    .js .slide { display: flex; animation: none; }
+    .slide { padding: 26px 18px; min-height: 0; margin-bottom: 14px; border-radius: 14px; }
+    .cols, .grid { grid-template-columns: 1fr; }
+    .bar .nav, .bar .count, .progress { display: none; }
+    .lede { font-size: 17px; }
+    td:first-child { white-space: normal; }
+  }
+  @media print {
+    .bar, .progress, .overview { display: none !important; }
+    .deck { padding: 0; }
+    .js .slide, .slide { display: flex !important; break-after: page; min-height: 0; box-shadow: none; }
+  }
+  figure { margin: 0; } figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
+  .where { max-width: 100%; flex-wrap: wrap; }
+  @media (max-width: 640px) { .where { display: block; } }
+  .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 460px; } .phones img { border-radius: 18px; }
+  @media (max-width: 640px) { td, th, li, .panel b { overflow-wrap: anywhere; } .cols > * { min-width: 0; } table.wrap td:first-child { width: auto; } table { font-size: 14px; } td, th { padding: 8px 6px; } }
+  .crop img { max-height: 470px; object-fit: cover; object-position: top; }
+  @media (max-width: 860px) { .crop img { max-height: 380px; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="brand">MADE<b>/</b>EA · QA feedback walkthrough</span>
+  <span class="spacer"></span>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button class="btn nav" id="prev" aria-label="Previous slide">‹ Back</button>
+  <button class="btn nav" id="next" aria-label="Next slide">Next ›</button>
+  <button class="btn" id="all">All slides</button>
+  <button class="btn" id="theme" aria-label="Switch light or dark">◐</button>
+</div>
+<div class="progress" id="progress"></div>
+<div class="overview" id="overview" role="dialog" aria-label="All slides"><div class="list" id="list"></div></div>
+
+
+<main class="deck" id="deck">
+
+<section class="slide" data-title="Title">
+  <p class="eyebrow">MadeEA · QA feedback walkthrough · 24 December 2026</p>
+  <h1>Ready for team testing: QA fixes, a QA login and a sample Academy course</h1>
+  <p class="lede">Before the testing message goes to the team, our QA pass on the mobile launch found two things to fix or clarify and asked for two things. This walkthrough shows each change, what it does and how to use it, plus the items still <b>waiting on Prince</b> before the <b>28 December</b> submission.</p>
+  <div class="grid">
+    <div class="tile"><span class="n">01 · LIVE</span><b>Walkthroughs on phones</b><span>Slide links and "All slides" now go to the right slide. Solid top bar, buttons that fit. All 10 walkthroughs.</span></div>
+    <div class="tile"><span class="n">02 · READY</span><b>QA access</b><span>A dedicated QA login, separate from the reviewer account, and a sample Academy course to test with.</span></div>
+    <div class="tile"><span class="n">03 · OPEN</span><b>Still to do</b><span>Share the test APKs, and swap the personal email on public pages once Prince sends the support address.</span></div>
+  </div>
+  <div class="tip"><b>About the screenshots:</b> they come from the QA Sandbox, a test workspace with sample data only. No real client data is shown.</div>
+  <div class="foot"><span>Use <span class="kbd">←</span> <span class="kbd">→</span> or the buttons to move. "All slides" jumps anywhere.</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Everything at a glance">
+  <p class="eyebrow">At a glance</p>
+  <h2>The QA feedback, and what we did about each point</h2>
+  <table class="wrap tight">
+    <thead><tr><th>QA point</th><th>What we did</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Walkthrough on phones: "All slides" and #12 links jump to the top; the bar covers text; the button spills</td><td>Fixed in all 10 walkthrough pages and tested on the live site</td><td><span class="ok">Live</span></td></tr>
+      <tr><td>Offline screen in phone browsers shows the browser's error</td><td>Confirmed this is expected: the friendly screen is part of the apps. Test steps updated</td><td><span class="ok">Done</span></td></tr>
+      <tr><td>A dedicated QA login</td><td>QA Sandbox account checked on Executive OS and the Academy, sent privately</td><td><span class="ok">Ready</span></td></tr>
+      <tr><td>Academy signed-in flow</td><td>Sample course made in the sandbox, and the QA login enrolled in it</td><td><span class="ok">Ready</span></td></tr>
+      <tr><td>The two test APKs</td><td>Ready in the test builds folder, to share on Google Drive</td><td>To share</td></tr>
+      <tr><td>Personal Gmail on public pages</td><td>Found in 7 places. Swapped once Prince sends the madeea.io address</td><td>Waiting on Prince</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>At a glance</span><span></span></div>
+</section>
+
+<!-- 01 -->
+<section class="slide section" data-title="Section: QA fixes">
+  <p class="big">01 · QA FIXES</p>
+  <h1>What the QA pass found, and the fixes</h1>
+  <p class="lede">Most of it passed: both sign-in pages, both public deletion pages and the walkthrough load cleanly on iPhone and Android sizes, with no sideways scrolling and all images working. Two points needed attention.</p>
+</section>
+
+<section class="slide" data-title="Walkthroughs on phones: before and after">
+  <p class="eyebrow">QA fixes · Walkthroughs on phones</p>
+  <h2>Walkthroughs on phones: before and after</h2>
+  <p class="where">Where: <b>every walkthrough on the reports site</b>, opened on a phone</p>
+  <div class="cols">
+    <div class="phones">
+      <figure><img src="img/qa-walk/nav-before.jpg" alt="Before: the title wraps onto two lines and the All slides button text spills out of its border" loading="lazy"><figcaption style="font-size:13px;color:var(--muted);margin-top:6px">Before: picking slide 8 stays at the top. "All slides" spills out of its border.</figcaption></figure>
+      <figure><img src="img/qa-walk/nav-after.jpg" alt="After: slide 8 sits just below a solid top bar, with All slides on one line" loading="lazy"><figcaption style="font-size:13px;color:var(--muted);margin-top:6px">After: slide 8 opens just below the bar. The buttons fit.</figcaption></figure>
+    </div>
+    <div class="panel"><h3>What changed</h3>
+      <ul class="dots">
+        <li><b>All slides → pick a slide</b> scrolls straight to that slide.</li>
+        <li><b>Links like page.html#12</b> open at slide 12, not at the top.</li>
+        <li><b>Solid top bar</b> on phones, so text scrolling underneath no longer shows through. Each slide starts just below it.</li>
+        <li><b>Buttons stay on one line.</b> A long page title shortens with "…" instead.</li>
+        <li>On a computer, the slide-by-slide view works exactly as before.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>QA fixes</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Tested on every walkthrough">
+  <p class="eyebrow">QA fixes · Tested</p>
+  <h2>Fixed and tested on all 10 walkthroughs</h2>
+  <p class="lede" style="margin-bottom:14px">All the walkthroughs share the same slide controls, so all 10 had the problem. One shared fix now covers them all.</p>
+  <table class="tight">
+    <thead><tr><th>Check (on a 360 px phone screen)</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Open a link with #12</td><td><span class="ok">Opens at slide 12</span> on all 10</td></tr>
+      <tr><td>All slides → slide 8</td><td><span class="ok">Scrolls to slide 8</span> on all 10</td></tr>
+      <tr><td>Buttons fit inside their borders</td><td><span class="ok">Yes</span> on all 10</td></tr>
+      <tr><td>Top bar background</td><td><span class="ok">Solid</span> on phones</td></tr>
+      <tr><td>Computer view (open #5, then Next)</td><td><span class="ok">Unchanged</span>: one slide at a time, at the top</td></tr>
+      <tr><td>Page errors</td><td><span class="ok">None</span></td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>Includes:</b> the mobile launch, release and store, Academy Studio, Academy part 2, Hub walkthroughs, and the November and December updates.</div>
+  <div class="foot"><span>QA fixes</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Offline screen: confirmed">
+  <p class="eyebrow">QA fixes · Offline</p>
+  <h2>The offline screen is part of the apps</h2>
+  <div class="cols">
+    <div class="phones" style="grid-template-columns:1fr;max-width:240px"><figure><img src="img/mobile-walk/offline.jpg" alt="The app's You're offline screen with a Try again button" loading="lazy"></figure></div>
+    <div class="panel"><h3>The answer to QA</h3>
+      <ul class="dots">
+        <li><b>Yes, confirmed:</b> the friendly "You're offline" screen with <b>Try again</b> is built into the apps. It shows in the Android builds now, and in the iPhone app once it's built.</li>
+        <li><b>In any phone browser</b> (Safari, Chrome), the browser shows its own no-internet page. That's expected, because the website has no offline mode.</li>
+        <li><b>Test steps updated</b> in the mobile launch walkthrough: the offline step is <b>Android app only</b>, and iPhone Safari testers skip it.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>QA fixes</span><span></span></div>
+</section>
+
+<!-- 02 -->
+<section class="slide section" data-title="Section: QA access">
+  <p class="big">02 · QA ACCESS</p>
+  <h1>A login and a course to test with</h1>
+  <p class="lede">QA asked for its own login, separate from the Apple and Google reviewer account, to run the full signed-in checklist in Executive OS and the Academy.</p>
+</section>
+
+<section class="slide" data-title="The QA login">
+  <p class="eyebrow">QA access · The login</p>
+  <h2>The QA login</h2>
+  <div class="cols">
+    <div class="phones" style="grid-template-columns:1fr;max-width:240px"><figure><img src="img/qa-walk/qa-hub.jpg" alt="Executive OS Today page on a phone, signed in as the QA account" loading="lazy"></figure></div>
+    <div class="panel"><h3>What it is</h3>
+      <ul class="dots">
+        <li>The <b>QA EA</b> account in the <b>QA Sandbox</b>, a test workspace with sample data only. It's the lead assistant of a sample client.</li>
+        <li><b>Not</b> the Apple and Google reviewer account, so testing can't affect store review.</li>
+        <li><b>One login for both apps:</b> hub.madeea.io and academy.madeea.io.</li>
+        <li>Checked today on a phone screen: it signs in and opens Today, with no errors.</li>
+        <li><b>Shared privately</b>, never in this deck or in group messages.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>QA access</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Sample Academy course">
+  <p class="eyebrow">QA access · The Academy</p>
+  <h2>A sample course, so the Academy flow can be tested</h2>
+  <div class="cols">
+    <div class="phones" style="grid-template-columns:1fr;max-width:240px"><figure><img src="img/qa-walk/qa-academy.jpg" alt="Academy home on a phone showing the QA sample path with a Start button, 0 of 1 courses and 0 of 3 lessons" loading="lazy"></figure></div>
+    <div class="panel"><h3>What we added</h3>
+      <ul class="dots">
+        <li><b>Why:</b> each workspace has its own Academy courses, and the sandbox had none, so the QA login saw an empty Academy.</li>
+        <li><b>Path:</b> "QA sample path: New client basics", published, enrolment only.</li>
+        <li><b>Course:</b> "QA sample: Working with a new client", with 2 modules, 3 lessons (one with a table), 2 quiz questions and 2 flashcards.</li>
+        <li><b>Enrolled</b> the QA login the same way Studio's "Enroll people" does, with no email sent.</li>
+        <li>Real Academy courses weren't touched.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>QA access</span><span></span></div>
+</section>
+
+<section class="slide" data-title="What QA can test now">
+  <p class="eyebrow">QA access · For the tester</p>
+  <h2>What QA can now test, signed in</h2>
+  <div class="cols">
+    <div class="panel"><h3>Executive OS</h3>
+      <ul class="dots">
+        <li><b>Today</b> and its three AI buttons.</li>
+        <li><b>Tasks</b>: create, edit and complete, plus the AI buttons.</li>
+        <li><b>Clients, Notes, Inbox, Calendar</b>, using the sample client.</li>
+        <li><b>Madeline</b>, <b>voice notes</b> and <b>attachments</b>.</li>
+        <li><b>Saving after reopening</b> the app, and <b>offline</b> in the Android app.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>Academy</h3>
+      <ul class="dots">
+        <li>Home: the <b>Continue</b> card and the <b>Start</b> button.</li>
+        <li>Open a lesson and mark it done. Progress goes up.</li>
+        <li>Take each module's <b>quiz</b> (pass mark 50%) and try the <b>flashcards</b>.</li>
+        <li>Finish the course. The path shows as completed.</li>
+        <li><b>Profile → Delete my account</b> card. Look only, don't send a request.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>Good to know:</b> the sample path has no final exam, so there's no certificate. Everything in the sandbox can be reset after testing.</div>
+  <div class="foot"><span>QA access</span><span></span></div>
+</section>
+
+<!-- 03 -->
+<section class="slide section" data-title="Section: Still open">
+  <p class="big">03 · STILL OPEN</p>
+  <h1>What's left before rollout</h1>
+  <p class="lede">Two items: share the test builds with QA, and replace the personal email on public pages once the support address is decided.</p>
+</section>
+
+<section class="slide" data-title="The test APKs">
+  <p class="eyebrow">Still open · Test builds</p>
+  <h2>Sharing the two test APKs</h2>
+  <div class="cols">
+    <div class="panel"><h3>The files</h3>
+      <ul class="dots">
+        <li><b>MadeEA-eos-test-2.apk</b>: Executive OS, about 5 MB.</li>
+        <li><b>MadeEA-academy-test-2.apk</b>: Academy, about 5 MB.</li>
+        <li>In the <b>MadeEA mobile test builds</b> folder. They'll be shared on Google Drive for QA.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>Also available</h3>
+      <ul class="dots">
+        <li>The <b>signed release</b> builds made yesterday (version 1.0) are in the <b>release 1.0</b> folder. These are what Google Play users will get.</li>
+        <li>QA can check those too. Uninstall the test app first, because the two can't be installed side by side.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Still open</span><span></span></div>
+</section>
+
+<section class="slide" data-title="Personal email on public pages">
+  <p class="eyebrow">Still open · Contact email</p>
+  <h2>Replacing the personal email on public pages</h2>
+  <table class="wrap tight">
+    <thead><tr><th>Page</th><th>Where the email appears</th></tr></thead>
+    <tbody>
+      <tr><td>hub.madeea.io/delete-account</td><td>How to ask for deletion by email</td></tr>
+      <tr><td>academy.madeea.io/delete-account</td><td>The same, for the Academy</td></tr>
+      <tr><td>hub.madeea.io/privacy (public page)</td><td>3 places: questions, Google data deletion, your rights</td></tr>
+      <tr><td>hub.madeea.io/terms</td><td>Questions about the terms</td></tr>
+      <tr><td>Privacy text inside the app</td><td>The support contact</td></tr>
+    </tbody>
+  </table>
+  <div class="tip"><b>Waiting on Prince:</b> as soon as he sends the madeea.io support address, all 7 are swapped in one change, well before 28 December. Apple and Google check that the store listing and the privacy page show the same contact.</div>
+  <div class="foot"><span>Still open</span><span></span></div>
+</section>
+
+<section class="slide" data-title="What's next">
+  <p class="eyebrow">Next</p>
+  <h2>Replies needed, and the road to 28 December</h2>
+  <div class="cols">
+    <div class="panel"><h3>Still waiting on</h3>
+      <ul class="dots">
+        <li><b>Prince:</b> D-U-N-S number and company details, OK on the app IDs, the madeea.io support email, and the clock-in choice for phones.</li>
+        <li><b>Bryan:</b> the Apple and Google Play company accounts, invites to both, and a Mac for the iPhone build.</li>
+        <li><b>Abder:</b> a sign-in check, and the Academy course and exam files.</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>Next steps</h3>
+      <ul class="dots">
+        <li><b>Now:</b> QA runs the full signed-in pass with the new login, then the testing message goes to the team.</li>
+        <li><b>To 27 Dec:</b> fix whatever testers find, on the website.</li>
+        <li><b>Once accounts are open:</b> upload the Android release and make the iPhone build.</li>
+        <li><b>28 Dec:</b> submit MadeEA to both stores.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Next</span><span></span></div>
+</section>
+
+</main>
+
+
+<script>
+(function () {
+  document.documentElement.classList.add("js");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var n = slides.length, i = 0;
+  var count = document.getElementById("count"), bar = document.getElementById("progress");
+  var ov = document.getElementById("overview"), list = document.getElementById("list");
+
+  slides.forEach(function (s, k) {
+    var f = s.querySelector(".foot > span:last-child");
+    if (f) f.textContent = (k + 1) + " / " + n;
+    var b = document.createElement("button");
+    b.innerHTML = "<small>" + (k + 1) + "</small>" + (s.getAttribute("data-title") || "Slide");
+    b.addEventListener("click", function () { show(k); ov.classList.remove("open"); });
+    list.appendChild(b);
+  });
+
+  function show(k) {
+    i = Math.max(0, Math.min(n - 1, k));
+    slides.forEach(function (s, j) { s.classList.toggle("on", j === i); });
+    count.textContent = (i + 1) + " / " + n;
+    bar.style.width = ((i + 1) / n * 100) + "%";
+    if (history.replaceState) history.replaceState(null, "", "#" + (i + 1));
+    window.scrollTo(0, 0);
+  }
+  document.getElementById("prev").addEventListener("click", function () { show(i - 1); });
+  document.getElementById("next").addEventListener("click", function () { show(i + 1); });
+  document.getElementById("all").addEventListener("click", function () { ov.classList.toggle("open"); });
+  document.getElementById("theme").addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(n - 1);
+    else if (e.key === "Escape") ov.classList.remove("open");
+    else if (e.key === "g" || e.key === "G") ov.classList.toggle("open");
+  });
+  var start = parseInt((location.hash || "").slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+})();
+</script>
+<!-- phone-nav-fix (24 Dec 2026) -->
+<style>
+  /* Top bar: buttons keep their size and stay on one line; a long title shortens with "…" instead. */
+  .bar .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .btn { flex-shrink: 0; white-space: nowrap; }
+  @media (max-width: 860px) {
+    /* Solid bar on phones, so text scrolling underneath doesn't show through it. */
+    .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .bar .spacer { display: none; }
+    .bar .brand { flex: 1 1 auto; }
+    /* A slide reached from a link or "All slides" starts below the bar, not under it. */
+    .slide { scroll-margin-top: 68px; }
+    .overview { padding-top: 16px; }
+  }
+  @media (max-width: 420px) {
+    .bar { gap: 8px; padding: 0 12px; }
+    .bar .btn { padding: 0 10px; }
+    .bar .brand { font-size: 14px; }
+  }
+</style>
+<script>
+/* On phones every slide is shown as one long page, so "go to slide N" has to scroll
+   to that slide. The slide script above scrolls to the top on every change, which is
+   right for the desktop deck; this runs after it on phones only. */
+(function () {
+  var mq = window.matchMedia("(max-width: 860px)");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var bar = document.querySelector(".bar");
+  var list = document.getElementById("list");
+  var userMoved = false;
+
+  function go(k) {
+    var s = slides[k];
+    if (!s) return;
+    var y = s.getBoundingClientRect().top + window.pageYOffset - ((bar ? bar.offsetHeight : 56) + 12);
+    window.scrollTo(0, Math.max(0, y));
+  }
+  /* Pictures above the slide can finish loading after the jump and push it down.
+     Re-align for a few seconds, unless the reader has started scrolling. */
+  function goAndHold(k) {
+    userMoved = false;
+    go(k);
+    var until = Date.now() + 4000;
+    function again() { if (!userMoved && Date.now() < until) go(k); }
+    slides.slice(0, k + 1).forEach(function (s) {
+      Array.prototype.forEach.call(s.querySelectorAll("img"), function (img) {
+        if (!img.complete) img.addEventListener("load", again, { once: true });
+      });
+    });
+    setTimeout(again, 300); setTimeout(again, 1200);
+  }
+  ["touchstart", "wheel", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { passive: true });
+  });
+  function fromHash() {
+    var n = parseInt((location.hash || "").slice(1), 10);
+    return isNaN(n) ? -1 : n - 1;
+  }
+
+  // "All slides": the button's own handler runs first (and scrolls to the top); then this.
+  if (list) list.addEventListener("click", function (e) {
+    if (!mq.matches) return;
+    var btn = e.target.closest ? e.target.closest("button") : null;
+    if (!btn) return;
+    var k = Array.prototype.indexOf.call(list.children, btn);
+    if (k >= 0) setTimeout(function () { goAndHold(k); }, 0);
+  });
+  // Tapping a "#12" style link on the same page.
+  window.addEventListener("hashchange", function () {
+    var k = fromHash();
+    if (mq.matches && k >= 0) goAndHold(k);
+  });
+  // Opening a link such as page.html#12.
+  function initial() {
+    var k = fromHash();
+    if (mq.matches && k > 0) goAndHold(k);
+  }
+  if (document.readyState === "complete") setTimeout(initial, 0);
+  else window.addEventListener("load", function () { setTimeout(initial, 0); });
+})();
+</script>
+</body>
+</html>
