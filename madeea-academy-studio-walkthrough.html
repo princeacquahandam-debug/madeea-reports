@@ -725,5 +725,86 @@
   show(isNaN(start) ? 0 : start - 1);
 })();
 </script>
+<!-- phone-nav-fix (24 Dec 2026) -->
+<style>
+  /* Top bar: buttons keep their size and stay on one line; a long title shortens with "…" instead. */
+  .bar .brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .btn { flex-shrink: 0; white-space: nowrap; }
+  @media (max-width: 860px) {
+    /* Solid bar on phones, so text scrolling underneath doesn't show through it. */
+    .bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .bar .spacer { display: none; }
+    .bar .brand { flex: 1 1 auto; }
+    /* A slide reached from a link or "All slides" starts below the bar, not under it. */
+    .slide { scroll-margin-top: 68px; }
+    .overview { padding-top: 16px; }
+  }
+  @media (max-width: 420px) {
+    .bar { gap: 8px; padding: 0 12px; }
+    .bar .btn { padding: 0 10px; }
+    .bar .brand { font-size: 14px; }
+  }
+</style>
+<script>
+/* On phones every slide is shown as one long page, so "go to slide N" has to scroll
+   to that slide. The slide script above scrolls to the top on every change, which is
+   right for the desktop deck; this runs after it on phones only. */
+(function () {
+  var mq = window.matchMedia("(max-width: 860px)");
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var bar = document.querySelector(".bar");
+  var list = document.getElementById("list");
+  var userMoved = false;
+
+  function go(k) {
+    var s = slides[k];
+    if (!s) return;
+    var y = s.getBoundingClientRect().top + window.pageYOffset - ((bar ? bar.offsetHeight : 56) + 12);
+    window.scrollTo(0, Math.max(0, y));
+  }
+  /* Pictures above the slide can finish loading after the jump and push it down.
+     Re-align for a few seconds, unless the reader has started scrolling. */
+  function goAndHold(k) {
+    userMoved = false;
+    go(k);
+    var until = Date.now() + 4000;
+    function again() { if (!userMoved && Date.now() < until) go(k); }
+    slides.slice(0, k + 1).forEach(function (s) {
+      Array.prototype.forEach.call(s.querySelectorAll("img"), function (img) {
+        if (!img.complete) img.addEventListener("load", again, { once: true });
+      });
+    });
+    setTimeout(again, 300); setTimeout(again, 1200);
+  }
+  ["touchstart", "wheel", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { userMoved = true; }, { passive: true });
+  });
+  function fromHash() {
+    var n = parseInt((location.hash || "").slice(1), 10);
+    return isNaN(n) ? -1 : n - 1;
+  }
+
+  // "All slides": the button's own handler runs first (and scrolls to the top); then this.
+  if (list) list.addEventListener("click", function (e) {
+    if (!mq.matches) return;
+    var btn = e.target.closest ? e.target.closest("button") : null;
+    if (!btn) return;
+    var k = Array.prototype.indexOf.call(list.children, btn);
+    if (k >= 0) setTimeout(function () { goAndHold(k); }, 0);
+  });
+  // Tapping a "#12" style link on the same page.
+  window.addEventListener("hashchange", function () {
+    var k = fromHash();
+    if (mq.matches && k >= 0) goAndHold(k);
+  });
+  // Opening a link such as page.html#12.
+  function initial() {
+    var k = fromHash();
+    if (mq.matches && k > 0) goAndHold(k);
+  }
+  if (document.readyState === "complete") setTimeout(initial, 0);
+  else window.addEventListener("load", function () { setTimeout(initial, 0); });
+})();
+</script>
 </body>
 </html>
